@@ -3,7 +3,8 @@
 LoL自動記事の公開スクリプト(MariGura Hub)
 
 使い方:
-    python3 auto/publish.py auto/drafts/2026-12-21.json
+    python3 auto/publish.py auto/drafts/2026-12-21.json            # 新規作成
+    python3 auto/publish.py auto/drafts/2026-12-21.json --update   # 同じ記事を作り直す(ノアの指摘で修正したとき)
 
 やること:
   1. 下書きJSONの中身をチェック(必須項目・文字数・出典・危険なタグ・重複)
@@ -11,15 +12,15 @@ LoL自動記事の公開スクリプト(MariGura Hub)
   3. articles.html / index.html の記事一覧の先頭に追加
   4. sitemap.xml に追加
   5. auto/history.json に記録(ネタかぶり防止用)
+  6. auto/drafts/YYYY-MM-DD.txt に本文のテキスト版を書き出す(ノアのレビュー用)
 
-AIは「記事の中身(JSON)」だけを書き、HTMLの組み立てと一覧への登録は
-このスクリプトが毎回同じやり方で行います。
+--update のときは、同じファイル名の記事の一覧・サイトマップ・履歴をいったん外してから作り直す。
 """
 import json
 import re
 import sys
 from datetime import datetime, timezone, timedelta
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,12 +48,23 @@ def text_len(html):
     return len(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", html)))
 
 
+def html_to_text(html):
+    t = re.sub(r"</(p|li|h2|h3|tr|div|section)>", "\n", html)
+    t = re.sub(r"<(h2)[^>]*>", "\n■ ", t)
+    t = re.sub(r"<(h3)[^>]*>", "\n▼ ", t)
+    t = re.sub(r"<li[^>]*>", "・", t)
+    t = re.sub(r"</t[dh]>", " | ", t)
+    t = re.sub(r"<br\s*/?>", "\n", t)
+    t = unescape(re.sub(r"<[^>]+>", "", t))
+    return re.sub(r"\n\s*\n+", "\n\n", t).strip()
+
+
 def load_history():
     p = AUTO / "history.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
-def validate(d, history):
+def validate(d, history, update):
     for k in REQUIRED:
         if not d.get(k):
             fail(f"必須項目がありません: {k}")
@@ -60,10 +72,14 @@ def validate(d, history):
         fail(f"type は {TYPES} のどれかにしてください: {d['type']}")
     if not re.fullmatch(r"lol-[a-z0-9-]+\.html", d["filename"]):
         fail(f"ファイル名は lol-英小文字数字ハイフン.html の形式にしてください: {d['filename']}")
-    if (ROOT / d["filename"]).exists():
-        fail(f"同じファイル名の記事がすでにあります: {d['filename']}")
-    if any(h["topic_key"] == d["topic_key"] for h in history):
-        fail(f"このネタはすでに記事にしています: {d['topic_key']}")
+    if not update:
+        if (ROOT / d["filename"]).exists():
+            fail(f"同じファイル名の記事がすでにあります: {d['filename']}(修正なら --update を付ける)")
+        if any(h["topic_key"] == d["topic_key"] for h in history):
+            fail(f"このネタはすでに記事にしています: {d['topic_key']}")
+    else:
+        if not (ROOT / d["filename"]).exists():
+            fail(f"--update の対象記事がありません: {d['filename']}")
     if not (50 <= len(d["description"]) <= 160):
         fail(f"description は50〜160文字にしてください(現在 {len(d['description'])} 文字)")
     n = text_len(d["body_html"])
@@ -100,21 +116,52 @@ def build_page(d, date_dot):
     (ROOT / d["filename"]).write_text(tpl, encoding="utf-8")
 
 
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def write(path, s):
+    (ROOT / path).write_text(s, encoding="utf-8")
+
+
 def insert_after(path, marker, block):
-    p = ROOT / path
-    s = p.read_text(encoding="utf-8")
+    s = read(path)
     if marker not in s:
         fail(f"{path} に目印 '{marker}' が見つかりません")
-    s = s.replace(marker, marker + "\n" + block, 1)
-    p.write_text(s, encoding="utf-8")
+    write(path, s.replace(marker, marker + "\n" + block, 1))
+
+
+def remove_existing(fn, history):
+    """--update 用: 同じファイル名の登録をいったん外す"""
+    s = read("articles.html")
+    s = re.sub(r"\n[^\n]*href: '" + re.escape(fn) + r"'[^\n]*", "", s)
+    write("articles.html", s)
+
+    s = read("index.html")
+    s = re.sub(r"\n    \{\n      url:     '" + re.escape(fn) + r"',\n(?:[^\n]*\n)*?    \},", "", s)
+    write("index.html", s)
+
+    s = read("sitemap.xml")
+    s = re.sub(r"  <url>\n    <loc>https://marigura\.com/" + re.escape(fn) + r"</loc>\n(?:[^\n]*\n)*?  </url>\n\n?", "", s)
+    write("sitemap.xml", s)
+
+    return [h for h in history if h["filename"] != fn]
 
 
 def main():
-    if len(sys.argv) != 2:
-        fail("使い方: python3 auto/publish.py auto/drafts/YYYY-MM-DD.json")
-    d = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    args = sys.argv[1:]
+    update = "--update" in args
+    args = [a for a in args if a != "--update"]
+    if len(args) != 1:
+        fail("使い方: python3 auto/publish.py auto/drafts/YYYY-MM-DD.json [--update]")
+    draft_path = Path(args[0])
+    d = json.loads(draft_path.read_text(encoding="utf-8"))
     history = load_history()
-    validate(d, history)
+    validate(d, history, update)
+    if update:
+        history = remove_existing(d["filename"], history)
+        if any(h["topic_key"] == d["topic_key"] for h in history):
+            fail(f"このネタは別の記事ですでに書いています: {d['topic_key']}")
 
     now = datetime.now(JST)
     date_dot = d.get("date") or now.strftime("%Y.%m.%d")
@@ -136,20 +183,26 @@ def main():
                  f"      date:    '{date_dot}',\n"
                  "    },")
 
-    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    sm = read("sitemap.xml")
     if "</urlset>" not in sm:
         fail("sitemap.xml に </urlset> が見つかりません")
     entry = (f"  <url>\n    <loc>https://marigura.com/{d['filename']}</loc>\n"
              f"    <lastmod>{date_iso}</lastmod>\n    <changefreq>monthly</changefreq>\n"
              f"    <priority>0.7</priority>\n  </url>\n")
-    sm = sm.replace("</urlset>", entry + "\n</urlset>", 1)
-    (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
+    write("sitemap.xml", sm.replace("</urlset>", entry + "\n</urlset>", 1))
 
     history.append({"date": date_iso, "type": d["type"], "topic_key": d["topic_key"],
                     "filename": d["filename"], "title": d["title"]})
     (AUTO / "history.json").write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n",
                                        encoding="utf-8")
-    print(f"✅ 公開準備完了: {d['filename']}({text_len(d['body_html'])}文字)")
+
+    # ノアのレビュー用テキスト版
+    src_lines = "\n".join(f"・{s.get('title') or ''} {s['url']}" for s in d["sources"])
+    txt = (f"タイトル: {d['title']}\nカテゴリ: {d['category']}\nファイル名: {d['filename']}\n"
+           f"説明文: {d['description']}\n\n{html_to_text(d['body_html'])}\n\n【出典】\n{src_lines}\n")
+    draft_path.with_suffix(".txt").write_text(txt, encoding="utf-8")
+
+    print(f"✅ {'作り直し' if update else '公開準備'}完了: {d['filename']}({text_len(d['body_html'])}文字)")
 
 
 if __name__ == "__main__":

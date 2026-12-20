@@ -123,13 +123,38 @@
 
 ---
 
-## 6. 毎日の手順
+## 6. 1日の流れ(ユウカ → ノア → ユウカ → 先生)
+
+| 時刻(JST) | 誰が | やること |
+|---|---|---|
+| 5:47 | ユウカ | 記事を書いて `draft/YYYY-MM-DD` にpush、ai-share にレビュー依頼を置く(手順A) |
+| 6:45ごろ | ノア | 依頼を読んで検閲し、ai-share にレビュー結果を置く |
+| 7:40 | ユウカ | レビューを読んで必要なら修正し、push して先生に報告(手順B) |
+| 8:00〜 | 先生 | 確認してOKならマージ(=公開)※安定するまで |
+
+レビューのやり取りは非公開リポジトリ **ShimasanBlack/ai-share** の `受け渡し/marigura-review/YYYY-MM-DD/` で行う。
+
+### 手順A:執筆(5:47)
 
 1. `auto/config.json` の `mode` を読む。
 2. 1〜2の通りネタを決めて調べる。
-3. 下書きJSONを書き、`python3 auto/publish.py auto/drafts/YYYY-MM-DD.json` を実行(エラーが出たら直して再実行)。
+3. 下書きJSONを書き、`python3 auto/publish.py auto/drafts/YYYY-MM-DD.json` を実行(エラーが出たら直して再実行)。テキスト版 `auto/drafts/YYYY-MM-DD.txt` も自動で作られる。
 4. 生成されたHTMLを開いて、数値・名前を情報源ともう一度照合する。
-5. コミットしてpushする。
-   - `mode: review` → `draft/YYYY-MM-DD` ブランチにpush。確認用URL: `https://github.com/ShimasanBlack/marigura/compare/main...draft/YYYY-MM-DD`
-   - `mode: auto` → `main` に直接push(GitHub Pagesで公開される)。
-6. 書いた記事のタイトル・ネタ・情報源・確認用URLを報告する。
+5. marigura で `draft/YYYY-MM-DD` ブランチを作ってコミットし、push する。
+6. ai-share の `受け渡し/marigura-review/YYYY-MM-DD/` に次の2つを置き、`作業ログ.md` に1行追記してpushする。
+   - `記事本文.txt`:手順3のテキスト版をそのままコピー
+   - `依頼.md`:`受け渡し/marigura-review/README.md` の「依頼.md の書式」どおり
+7. 先生に「執筆完了・ノアのレビュー待ち」と短く報告する。
+
+### 手順B:修正(7:40)
+
+1. ai-share を pull し、`受け渡し/marigura-review/YYYY-MM-DD/ノアのレビュー.md` を読む。
+2. **ファイルが無い場合**:修正せず、先生に「ノアのレビューが届いていない」と報告して、確認用URLを渡す。
+3. **判定が OK の場合**:修正なし。
+4. **判定が 要修正 の場合**:指摘を1つずつ情報源で確かめる。正しい指摘だけ下書きJSONに反映し、`python3 auto/publish.py auto/drafts/YYYY-MM-DD.json --update` で作り直して、同じ `draft/YYYY-MM-DD` ブランチにpushする。ノアの指摘でも、情報源と食い違うものは直さない。
+5. ai-share の同じフォルダに `ユウカの対応.md`(指摘ごとに「修正した/修正しない+理由」)を置き、`作業ログ.md` に追記してpushする。
+6. 公開:
+   - `mode: review` → 先生に報告して終わり。先生が確認URLからマージすると公開される。
+     確認用URL: `https://github.com/ShimasanBlack/marigura/compare/main...draft/YYYY-MM-DD`
+   - `mode: auto` → ノアの判定が OK(または要修正を対応済み)なら、ユウカが `draft/YYYY-MM-DD` を main にマージしてpushし、公開する。ノアのレビューが無い日は公開せず、先生に報告する。
+7. 報告には、記事タイトル・ノアの判定・直したところ・確認用URL(公開した場合は記事URL)を入れる。
