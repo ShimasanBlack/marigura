@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ノクターン解説【パッチ26.24強化・初心者向けビルド】 — MariGura Hub</title>
+  <meta name="description" content="LoLのノクターンを初心者向けに解説。パッチ26.24の強化内容、スキルの使い方、おすすめルーン・ビルド、Rで飛び込むタイミングまで、ジャングル初心者が勝つためのポイントをまとめました。">
+  <link rel="canonical" href="https://marigura.com/lol-champ-nocturne.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8f9fa; --surface: #ffffff; --border: #e2e6ea;
+      --accent: #4a6cf7; --text: #1a1a2e; --muted: #6c757d;
+      --red: #e05555; --max-w: 760px;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 400; min-height: 100vh; overflow-x: hidden; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); z-index: 100; }
+    .logo { font-size: 1.1rem; font-weight: 700; text-decoration: none; color: var(--accent); }
+    .logo span { color: var(--text); }
+    nav { display: flex; gap: 2rem; }
+    nav a { font-size: .85rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .nav-icons { display: flex; align-items: center; gap: 1rem; }
+    .nav-icon { color: var(--muted); text-decoration: none; transition: color .2s; display: flex; align-items: center; }
+    .nav-icon:hover { color: var(--accent); }
+    .nav-icon svg { width: 18px; height: 18px; fill: currentColor; }
+    .search-btn { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: .45rem 1rem; cursor: pointer; transition: color .2s, border-color .2s; }
+    .search-btn svg { width: 16px; height: 16px; }
+    .search-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .search-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 200; align-items: flex-start; justify-content: center; padding-top: 8rem; }
+    .search-overlay.open { display: flex; }
+    .search-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; width: 100%; max-width: 560px; padding: 1.2rem; display: flex; gap: .8rem; align-items: center; }
+    .search-input { flex: 1; background: none; border: none; outline: none; font-family: 'Noto Sans JP', sans-serif; font-size: 1rem; color: var(--text); }
+    .search-input::placeholder { color: var(--muted); }
+    .search-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; line-height: 1; }
+
+    .article-wrap { max-width: var(--max-w); margin: 0 auto; padding: 3rem 2rem 6rem; animation: fadeUp .6s ease both; }
+    .article-meta { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .cat-badge { font-size: .72rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: .2rem .8rem; font-weight: 700; }
+    .article-date, .article-updated { font-size: .75rem; color: var(--muted); }
+    h1.article-title { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 1rem; }
+    h1.article-title .hl { color: var(--accent); }
+
+    .intro-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1.6rem 1.8rem; margin: 2rem 0; }
+    .intro-lead { font-size: .95rem; line-height: 1.9; color: var(--text); margin-bottom: 1rem; font-weight: 700; }
+    .intro-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+    .intro-list li { font-size: .92rem; color: var(--text); padding-left: 1.4rem; position: relative; line-height: 1.7; }
+    .intro-list li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .intro-conclusion { font-size: .92rem; line-height: 1.9; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+    .intro-conclusion strong { color: var(--accent); }
+
+    .reason-section { margin: 2.5rem 0; }
+    .reason-header { background: var(--red); color: #fff; border-radius: 8px 8px 0 0; padding: 1rem 1.4rem; display: flex; align-items: center; gap: .8rem; }
+    .reason-header-text { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+    .reason-body { background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; padding: 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .reason-bad { background: #fff5f5; border: 1px solid #ffd0d0; border-radius: 8px; padding: 1rem 1.2rem; }
+    .reason-bad-label { font-size: .72rem; font-weight: 700; color: var(--red); margin-bottom: .5rem; }
+    .reason-bad-list { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+    .reason-bad-list li { font-size: .88rem; color: var(--text); padding-left: 1.4rem; position: relative; line-height: 1.7; }
+    .reason-bad-list li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .reason-bad-note { font-size: .85rem; color: var(--red); margin-top: .6rem; font-weight: 700; }
+
+    .reason-good { background: #f0f4ff; border: 1px solid #c8d4ff; border-radius: 8px; padding: 1rem 1.2rem; }
+    .reason-good-label { font-size: .72rem; font-weight: 700; color: var(--accent); margin-bottom: .5rem; }
+    .reason-good-title { font-size: .92rem; font-weight: 700; color: var(--text); padding-left: 1.4rem; position: relative; margin-bottom: .8rem; }
+    .reason-good-title::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .criteria-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-bottom: .8rem; }
+    .criteria-list li { font-size: .88rem; color: var(--text); padding-left: 1.6rem; position: relative; line-height: 1.7; }
+    .criteria-list li::before { content: '✔'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: .15rem; }
+    .criteria-note { font-size: .85rem; color: var(--muted); padding-left: 1.4rem; position: relative; }
+    .criteria-note::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .reason-simple { background: #f8f9fa; border-radius: 8px; padding: .8rem 1.2rem; }
+    .reason-simple-label { font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+    .reason-simple-text { font-size: .92rem; font-weight: 700; color: var(--text); padding-left: 1.4rem; position: relative; }
+    .reason-simple-text::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .summary-section { background: var(--surface); border: 2px solid var(--accent); border-radius: 10px; padding: 1.8rem 2rem; margin: 3rem 0 1rem; }
+    .summary-title { font-size: .82rem; color: var(--accent); margin-bottom: 1rem; font-weight: 700; }
+    .summary-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; }
+    .summary-list li { font-size: .92rem; color: var(--text); line-height: 1.8; padding-left: 1.6rem; position: relative; font-weight: 700; }
+    .summary-list li::before { content: '✔'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: .15rem; }
+    .summary-note { font-size: .88rem; color: var(--muted); padding-left: 1.4rem; position: relative; }
+    .summary-note::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .next-action { margin: 2.5rem 0 1rem; padding: 1.4rem 1.6rem; background: #f8f9ff; border: 1px solid #dde3ff; border-radius: 8px; }
+    .next-action-title { font-size: .78rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; }
+    .next-action-links { display: flex; flex-direction: column; gap: .6rem; }
+    .next-action-link { display: flex; align-items: center; gap: .6rem; font-size: .88rem; font-weight: 700; color: var(--text); text-decoration: none; padding: .5rem .8rem; border-radius: 6px; background: #fff; border: 1px solid var(--border); transition: border-color .2s, color .2s; }
+    .next-action-link:hover { border-color: var(--accent); color: var(--accent); }
+    .next-action-link .icon { font-size: .9rem; }
+
+    .share-section { margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .share-label { font-size: .78rem; color: var(--muted); margin-bottom: 1rem; font-weight: 700; }
+    .share-buttons { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .share-btn { display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700; padding: .5rem 1.2rem; text-decoration: none; transition: opacity .2s; color: #fff; border: none; cursor: pointer; border-radius: 6px; }
+    .share-btn:hover { opacity: .8; }
+    .share-btn.x { background: #000; }
+    .share-btn.copy { background: var(--accent); }
+
+    .riot-notice { font-size: .72rem; line-height: 1.7; color: var(--muted); border-top: 1px solid var(--border); padding: 1.2rem 2rem; text-align: center; opacity: .8; }
+    footer { border-top: 1px solid var(--border); padding: 2rem; display: flex; justify-content: space-between; align-items: center; max-width: calc(var(--max-w) + 4rem); margin: 0 auto; width: 100%; }
+    .footer-logo { font-size: .88rem; font-weight: 700; color: var(--accent); opacity: .7; }
+    .footer-copy { font-size: .75rem; color: var(--muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 700px) {
+      header { padding: 1rem 1.2rem; }
+      nav { gap: 1rem; }
+      .article-wrap { padding: 2rem 1.2rem 5rem; }
+      .riot-notice { padding: 1rem 1.2rem; }
+      .reason-body { padding: 1.2rem 1rem; }
+      .summary-section { padding: 1.4rem 1.2rem; }
+    }
+    /* ===== 自動記事用の共通パーツ ===== */
+    .lead { font-size: .95rem; line-height: 1.9; margin: 1.5rem 0; }
+    .sec { margin: 2.8rem 0; }
+    .sec h2 { font-size: 1.2rem; font-weight: 700; padding: .7rem 1rem; border-left: 5px solid var(--accent); background: #fff; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem; }
+    .sec h3 { font-size: 1rem; font-weight: 700; margin: 1.6rem 0 .6rem; color: var(--accent); }
+    .sec p { font-size: .93rem; line-height: 1.95; margin-bottom: 1rem; }
+    .sec ul.dots { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .sec ul.dots li { font-size: .9rem; line-height: 1.8; padding-left: 1.4rem; position: relative; }
+    .sec ul.dots li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .tbl-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+    table.change-table { width: 100%; border-collapse: collapse; background: #fff; font-size: .86rem; }
+    table.change-table th, table.change-table td { border: 1px solid var(--border); padding: .6rem .8rem; text-align: left; line-height: 1.6; vertical-align: top; }
+    table.change-table th { background: #f0f4ff; font-weight: 700; white-space: nowrap; }
+    .tag { display: inline-block; font-size: .7rem; font-weight: 700; border-radius: 4px; padding: .1rem .55rem; color: #fff; margin-right: .3rem; white-space: nowrap; }
+    .tag.buff { background: #2f9e6e; } .tag.nerf { background: var(--red); } .tag.adjust { background: #e0a030; } .tag.new { background: var(--accent); }
+    .info-box { background: #f0f4ff; border: 1px solid #c8d4ff; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: .9rem; line-height: 1.8; }
+    .warn-box { background: #fff8eb; border: 1px solid #f5d9a0; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: .9rem; line-height: 1.8; }
+    .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin: 1rem 0; }
+    .build-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: .9rem 1rem; }
+    .build-card .bc-label { font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+    .build-card .bc-value { font-size: .9rem; font-weight: 700; line-height: 1.6; }
+    .source-box { margin: 2.5rem 0 1rem; padding: 1rem 1.2rem; border: 1px dashed var(--border); border-radius: 8px; font-size: .8rem; color: var(--muted); line-height: 1.8; }
+    .source-box a { color: var(--accent); word-break: break-all; }
+    .updated-note { font-size: .75rem; color: var(--muted); margin-top: -.5rem; margin-bottom: 1rem; }
+
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMJYZL6Y3Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KMJYZL6Y3Z');
+  </script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">MariGura <span>Hub</span></a>
+  <nav>
+    <a href="index.html">TOP</a>
+    <a href="articles.html" class="active">記事一覧</a>
+  </nav>
+  <div class="nav-icons">
+    <button class="search-btn" onclick="document.querySelector('.search-overlay').classList.add('open')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      検索
+    </button>
+    <a class="nav-icon" href="https://www.youtube.com/channel/UCNIQTigIQXtUQtB3td0AIrg" target="_blank" rel="noopener" title="YouTube">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="search-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="search-input" type="text" placeholder="記事を検索する...">
+    <button class="search-close" onclick="document.querySelector('.search-overlay').classList.remove('open')">✕</button>
+  </div>
+</div>
+
+<main class="article-wrap">
+
+  <div class="article-meta">
+    <span class="cat-badge">チャンピオン解説</span>
+    <span class="article-date">2026.12.21</span>
+    <span class="article-updated">最終更新：2026年12月21日</span>
+  </div>
+
+  <h1 class="article-title">ノクターン解説<br><span class="hl">パッチ26.24強化・初心者向けビルド</span></h1>
+
+<div class="intro-box">
+  <p class="intro-lead">ノクターンはこんな人におすすめ👇</p>
+  <ul class="intro-list">
+    <li>ジャングルを始めたいけど、操作が難しいチャンピオンは不安な人</li>
+    <li>「味方が戦っているところに一気に飛んでいく」動きが好きな人</li>
+    <li>パッチ26.24で強化されたチャンピオンを試したい人</li>
+  </ul>
+  <p class="intro-conclusion"><strong>結論:ノクターンは「Qで追いかけて、Eで止めて、Rで飛び込む」だけ覚えれば戦えるジャングラーです。</strong></p>
+</div>
+
+<p class="lead">ノクターンは、公式ページで難易度「中」とされているファイター/アサシンのジャングラーです。スキルの使い方がシンプルで、R「パラノイア」で遠くの敵まで一気に飛び込めるのが最大の特徴。パッチ26.24ではレベルアップごとのステータスが強化され、飛び込んだあとに倒されにくくなりました。この記事では、初心者がノクターンで勝つための考え方をまとめます。</p>
+
+<section class="sec">
+  <h2>パッチ26.24で何が変わった?</h2>
+  <p>変更は基本ステータスの3つだけです。レベル1の数値は同じで、レベルが上がるほど差が出ます。</p>
+  <div class="tbl-wrap"><table class="change-table">
+    <tr><th>項目</th><th>変更前</th><th>変更後</th></tr>
+    <tr><td><span class="tag buff">強化</span>レベルアップごとの攻撃力</td><td>2.6</td><td>3</td></tr>
+    <tr><td><span class="tag buff">強化</span>レベルアップごとの物理防御</td><td>4.2</td><td>4.6</td></tr>
+    <tr><td><span class="tag buff">強化</span>レベルアップごとの魔法防御</td><td>1.55</td><td>2.05</td></tr>
+  </table></div>
+  <ul class="dots">
+    <li>👉 Rで敵の真ん中に飛び込むチャンピオンなので、硬くなる強化はそのまま「生き残れる時間」につながります</li>
+    <li>👉 公式パッチノートでは、Rのクールダウンは変えずに「戦闘に入ったあとの強さ」を上げた、と説明されています</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>強みと弱み</h2>
+  <h3>強み</h3>
+  <ul class="dots">
+    <li>👉 R「パラノイア」で、マップの遠くにいる敵にも飛び込める(射程はランク1で2500、ランク3で4000)</li>
+    <li>👉 Rを使うと敵チャンピオン全員の視界が6秒間せまくなる。敵チーム全体を混乱させられる</li>
+    <li>👉 W「漆黒の帳」で敵のスキルを1回だけ防げる。CC(行動妨害)を防げれば逆転しやすい</li>
+    <li>👉 スキルの数が少なく、やることがはっきりしている</li>
+  </ul>
+  <h3>弱み</h3>
+  <ul class="dots">
+    <li>👉 Rのクールダウンが長い(160/130/100秒)。外すと次のチャンスまで待つことになる</li>
+    <li>👉 射程が短い近接チャンピオン。CCで止められると何もできずに倒されやすい</li>
+    <li>👉 レベル6(Rを覚える)前は、他のジャングラーより目立つ動きがしにくい</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>スキル解説(ここだけ押さえればOK)</h2>
+  <h3>固有スキル:夢幻斬</h3>
+  <p>数秒ごとに、次の通常攻撃が周りの敵もまとめて切る範囲攻撃になり、当たった数だけ体力が回復します。通常攻撃をするたびにクールダウンが短くなるので、ジャングルの中立モンスターを狩るときに体力を保ちやすいスキルです。</p>
+  <h3>Q:闇の手</h3>
+  <p>まっすぐ影の刃を飛ばしてダメージを与えます。敵チャンピオンに当てると、その敵が通った道に「黒い道」が5秒間残ります。この道の上にいる間、ノクターンは移動速度と攻撃力が上がり、ユニットをすり抜けて動けます。</p>
+  <ul class="dots">
+    <li>👉 追いかけるときも逃げるときも、まずQ。「Qを当ててから近づく」が基本です</li>
+  </ul>
+  <h3>W:漆黒の帳</h3>
+  <p>持っているだけで攻撃速度が上がります。発動すると短い間だけバリアを張り、敵のスキルを1回無効化します。防げたら、少しの間だけ攻撃速度の上がり方が2倍になります。</p>
+  <ul class="dots">
+    <li>👉 最初は「相手のスタンや拘束が飛んできたら押す」だけでOK。早押しすると外れやすいので、慣れるまではRで飛び込んだ直後に使うのが簡単です</li>
+  </ul>
+  <h3>E:底知れぬ恐怖</h3>
+  <p>近くの敵と2秒間つながり、ダメージを与え続けます。2秒間つながりを切られなければ、相手は恐怖状態(勝手に逃げて操作できない)になり、大きくスローもかかります。</p>
+  <ul class="dots">
+    <li>👉 相手に離れられると不発になる。Qの黒い道で足を速くしてから使うと決まりやすいです</li>
+  </ul>
+  <h3>R:パラノイア</h3>
+  <p>1回目で敵チャンピオン全員の視界をせまくし、もう一度押すと選んだ敵チャンピオンまで突進してダメージを与えます。突進中はノックバックなどで止められません。</p>
+  <ul class="dots">
+    <li>👉 「味方が近くにいるときに飛ぶ」が鉄則。1人で敵陣に飛び込むと、着地した瞬間に囲まれます</li>
+  </ul>
+  <h3>スキルの上げ方</h3>
+  <p>op.ggの集計(パッチ26.24時点)では、Q→E→Wの順に最大まで上げる形が一般的です。Rは取れるレベル(6・11・16)で必ず上げましょう。</p>
+</section>
+
+<section class="sec">
+  <h2>おすすめルーン・サモナースペル・ビルド</h2>
+  <p>op.ggのランク(ソロ/デュオ)エメラルド以上・全サーバーの集計です(パッチ26.24時点、2026年12月20日に確認)。このときのノクターン(ジャングル)の勝率は50.25%、使用率は4.97%でした。</p>
+  <div class="build-grid">
+    <div class="build-card"><p class="bc-label">キーストーン(いちばん人気)</p><p class="bc-value">征服者(栄華メイン/サブ覇道)</p></div>
+    <div class="build-card"><p class="bc-label">キーストーン(2番手)</p><p class="bc-value">ヘイルブレード(覇道メイン/サブ栄華)</p></div>
+    <div class="build-card"><p class="bc-label">サモナースペル</p><p class="bc-value">フラッシュ + スマイト</p></div>
+    <div class="build-card"><p class="bc-label">初期アイテム</p><p class="bc-value">スコーチクロウの幼体 + 体力ポーション</p></div>
+    <div class="build-card"><p class="bc-label">コアアイテム(この順)</p><p class="bc-value">プロフェイン ハイドラ → アクシオム アーク → ボルテイク サイクロソード</p></div>
+    <div class="build-card"><p class="bc-label">ブーツ</p><p class="bc-value">プレート スチールキャップ</p></div>
+  </div>
+  <ul class="dots">
+    <li>👉 迷ったら征服者でOK。長めの戦いで強くなり、使用率もいちばん高い構成です</li>
+    <li>👉 アクシオム アークはRのクールダウンを短くしやすいアイテム。Rを使う回数が増えるのがノクターンと相性のいい理由です</li>
+    <li>👉 相手に魔法ダメージが多いときは、ブーツを魔法防御のものに変える判断も大事です</li>
+  </ul>
+  <div class="info-box">勝率・使用率はパッチやランク帯で変わります。数字よりも「なぜそのアイテムなのか」を覚えておくと、パッチが変わっても応用できます。</div>
+</section>
+
+<section class="sec">
+  <h2>立ち回り(序盤・中盤・集団戦)</h2>
+  <h3>序盤(レベル1〜5):とにかく安全に育つ</h3>
+  <ul class="dots">
+    <li>👉 レベル6まではキャンプを回ってレベルを上げることを優先。無理なガンクはしない</li>
+    <li>👉 ガンクするなら、敵がレーンの前に出すぎているときだけ。Q→近づいてE、の順番で</li>
+    <li>👉 敵ジャングラーとの1対1は、相手によっては負けることもある。体力が減っていたら引く</li>
+  </ul>
+  <h3>中盤(レベル6〜):Rで味方を助けに行く</h3>
+  <ul class="dots">
+    <li>👉 Rを覚えたら、マップを見て「味方が戦っている・敵が孤立している」場所を探す</li>
+    <li>👉 体力が少ない敵や、1人でサイドレーンを押している敵が狙い目</li>
+    <li>👉 Rを使ったら、ドラゴンやバロンなどの目標(オブジェクト)につなげるのが理想。倒して終わりにしない</li>
+  </ul>
+  <h3>集団戦:最初に飛ばない</h3>
+  <ul class="dots">
+    <li>👉 敵が大事なスキルを使ってから飛び込むと、着地を狩られにくい</li>
+    <li>👉 狙うのは後ろにいる敵のADCやメイジ。ただし、届かないなら近くの敵でOK</li>
+    <li>👉 飛び込んだら、W(敵のCCを防ぐ)→E(相手を止める)で時間を稼ぐ。味方が追いつくまで生き残るのが仕事です</li>
+  </ul>
+  <div class="warn-box">よくある失敗:Rを使える状態になると、つい1人で飛び込みたくなります。味方が来られない場所への突撃は、1対多になって倒されるだけ。「飛ぶ前に味方の位置を見る」を習慣にしましょう。</div>
+</section>
+
+<div class="summary-section">
+  <p class="summary-title">🎯 まとめ(ここだけ覚えればOK)</p>
+  <ul class="summary-list">
+    <li>ノクターンは「Qで追う→Eで止める→Rで飛び込む」のシンプルなジャングラー</li>
+    <li>パッチ26.24でレベルアップごとの攻撃力・物理防御・魔法防御が強化された</li>
+    <li>ルーンは征服者、スペルはフラッシュ+スマイトが基本(パッチ26.24時点のop.gg集計)</li>
+    <li>Rは「味方が近くにいるとき」「敵が大事なスキルを使ったあと」に使う</li>
+  </ul>
+  <p class="summary-note">まずはノーマル戦で、Rを使う前に味方の位置を確認するクセをつけるところから始めてみてください。</p>
+</div>
+
+  <div class="source-box">
+    <strong>参考・出典</strong><br>
+    ・<a href="https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes/" target="_blank" rel="noopener">リーグ・オブ・レジェンド パッチノート 26.24(公式)</a><br>
+    ・<a href="https://www.leagueoflegends.com/ja-jp/champions/nocturne/" target="_blank" rel="noopener">ノクターン チャンピオンページ(公式)</a><br>
+    ・<a href="https://op.gg/ja/lol/champions/nocturne" target="_blank" rel="noopener">ノクターン 統計・ビルド(op.gg、パッチ26.24時点)</a><br>
+    ・<a href="https://wiki.leagueoflegends.com/en-us/Nocturne/LoL" target="_blank" rel="noopener">Nocturne/LoL - League of Legends Wiki(数値の照合用)</a><br>
+  </div>
+
+</main>
+
+<div class="riot-notice">
+  本サイトはRiot Gamesが公式承認するものではありません。League of Legends © Riot Games, Inc.
+</div>
+
+<footer>
+  <span class="footer-logo">MariGura Hub</span>
+  <span class="footer-copy">© 2026 MariGura Hub — ゲーム攻略・レビュー</span>
+  <a href="privacy.html" style="color:var(--muted);font-size:.75rem;text-decoration:none;margin-left:1rem;">プライバシーポリシー・免責事項</a>
+</footer>
+
+</body>
+</html>
