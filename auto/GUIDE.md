@@ -158,3 +158,11 @@
      確認用URL: `https://github.com/ShimasanBlack/marigura/compare/main...draft/YYYY-MM-DD`
    - `mode: auto` → ノアの判定が OK(または要修正を対応済み)なら、ユウカが `draft/YYYY-MM-DD` を main にマージしてpushし、公開する。ノアのレビューが無い日は公開せず、先生に報告する。
 7. 報告には、記事タイトル・ノアの判定・直したところ・確認用URL(公開した場合は記事URL)を入れる。
+
+---
+
+## 最終更新日のつけ方
+
+- `publish.py` で作った記事は、作った日(`--update` なら作り直した日)が「最終更新」とサイトマップの `lastmod` に自動で入る。
+- 手で書いた記事(lol-top.html など)の中身を直したら、`python3 auto/touch.py 記事.html` を実行する。最終更新日とサイトマップの `lastmod` が今日(日本時間)になる。
+- 中身を直していない記事の日付だけを新しくしない(Googleに日付の偽装と見られることがある)。

@@ -15,6 +15,8 @@ LoL自動記事の公開スクリプト(MariGura Hub)
   6. auto/drafts/YYYY-MM-DD.txt に本文のテキスト版を書き出す(ノアのレビュー用)
 
 --update のときは、同じファイル名の記事の一覧・サイトマップ・履歴をいったん外してから作り直す。
+最終更新日(ページ表示とサイトマップの lastmod)は実行した日になる。
+手で書いた記事を直したときは auto/touch.py を使う。
 """
 import json
 import re
@@ -94,7 +96,7 @@ def validate(d, history, update):
         fail("tags は1〜3個のリストにしてください")
 
 
-def build_page(d, date_dot):
+def build_page(d, date_dot, updated_dot):
     tpl = (AUTO / "template.html").read_text(encoding="utf-8")
     sources = "\n".join(
         f'    ・<a href="{escape(s["url"])}" target="_blank" rel="noopener">{escape(s.get("title") or s["url"])}</a><br>'
@@ -105,6 +107,7 @@ def build_page(d, date_dot):
         "{{FILENAME}}": d["filename"],
         "{{CATEGORY}}": escape(d["category"]),
         "{{DATE}}": date_dot,
+        "{{UPDATED_JA}}": "{}年{}月{}日".format(*(int(x) for x in updated_dot.split("."))),
         "{{TITLE_HTML}}": d.get("title_html") or escape(d["title"]),
         "{{BODY}}": d["body_html"],
         "{{SOURCES}}": sources,
@@ -166,8 +169,10 @@ def main():
     now = datetime.now(JST)
     date_dot = d.get("date") or now.strftime("%Y.%m.%d")
     date_iso = date_dot.replace(".", "-")
+    updated_dot = now.strftime("%Y.%m.%d")  # 最終更新日は作った日(--update なら作り直した日)
+    updated_iso = updated_dot.replace(".", "-")
 
-    build_page(d, date_dot)
+    build_page(d, date_dot, updated_dot)
 
     tags = ", ".join(f"'{js_str(t)}'" for t in d["tags"])
     insert_after("articles.html", "const articles = [",
@@ -187,7 +192,7 @@ def main():
     if "</urlset>" not in sm:
         fail("sitemap.xml に </urlset> が見つかりません")
     entry = (f"  <url>\n    <loc>https://marigura.com/{d['filename']}</loc>\n"
-             f"    <lastmod>{date_iso}</lastmod>\n    <changefreq>monthly</changefreq>\n"
+             f"    <lastmod>{updated_iso}</lastmod>\n    <changefreq>monthly</changefreq>\n"
              f"    <priority>0.7</priority>\n  </url>\n")
     write("sitemap.xml", sm.replace("</urlset>", entry + "\n</urlset>", 1))
 
