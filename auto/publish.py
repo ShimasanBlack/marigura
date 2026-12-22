@@ -32,7 +32,8 @@ JST = timezone(timedelta(hours=9))
 REQUIRED = ["type", "topic_key", "filename", "title", "category", "description",
             "excerpt", "tags", "sources", "body_html"]
 TYPES = {"patch", "champion", "news"}
-MIN_BODY_CHARS = 1500  # タグを除いた本文の最低文字数
+MIN_BODY_CHARS = 1500  # タグを除いた本文の最低文字数(約3分で読める量)
+MAX_BODY_CHARS = 3000  # タグを除いた本文の最大文字数(約5分で読める量。2026-12-23 先生の指定)
 FORBIDDEN = [r"<script", r"<iframe", r"onerror\s*=", r"onclick\s*=", r"javascript:",
              r"<img[^>]+src=[\"']https?://"]  # 外部画像の直リンクは禁止(画像は images/ に保存して使う)
 
@@ -91,6 +92,8 @@ def validate(d, history, update):
     n = text_len(d["body_html"])
     if n < MIN_BODY_CHARS:
         fail(f"本文が短すぎます({n}文字)。{MIN_BODY_CHARS}文字以上にしてください")
+    if n > MAX_BODY_CHARS:
+        fail(f"本文が長すぎます({n}文字)。3〜5分で読めるよう、{MAX_BODY_CHARS}文字以内に絞ってください")
     for pat in FORBIDDEN:
         if re.search(pat, d["body_html"], re.I):
             fail(f"本文に使えないタグ・属性が含まれています: {pat}")

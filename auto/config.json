@@ -2,5 +2,6 @@
   "mode": "review",
   "_mode_help": "review = 毎日 draft/日付 ブランチにpushして先生が確認・マージ / auto = main に直接pushして即公開",
   "rotation": ["patch", "champion", "news"],
-  "min_body_chars": 1500
+  "min_body_chars": 1500,
+  "max_body_chars": 3000
 }
