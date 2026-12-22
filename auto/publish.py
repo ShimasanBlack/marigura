@@ -53,7 +53,9 @@ def text_len(html):
 
 
 def html_to_text(html):
-    t = re.sub(r"</(p|li|h2|h3|tr|div|section)>", "\n", html)
+    # 「強化」などのタグは [強化] にして、後ろの項目名とくっつかないようにする
+    t = re.sub(r"<span\s+class=[\"']tag\b[^\"']*[\"'][^>]*>(.*?)</span>\s*", r"[\1] ", html, flags=re.S)
+    t = re.sub(r"</(p|li|h2|h3|tr|div|section)>", "\n", t)
     t = re.sub(r"<(h2)[^>]*>", "\n■ ", t)
     t = re.sub(r"<(h3)[^>]*>", "\n▼ ", t)
     t = re.sub(r"<li[^>]*>", "・", t)
