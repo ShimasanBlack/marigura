@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ヴェイン解説【パッチ26.24でQ強化・初心者向けビルド】 — MariGura Hub</title>
+  <meta name="description" content="LoLのヴェインを初心者向けに解説。パッチ26.24のQ「タンブル」強化の中身、スキルの使い方、おすすめルーン・ビルド、序盤から集団戦までの立ち回りをまとめました。">
+  <link rel="canonical" href="https://marigura.com/lol-champ-vayne.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8f9fa; --surface: #ffffff; --border: #e2e6ea;
+      --accent: #4a6cf7; --text: #1a1a2e; --muted: #6c757d;
+      --red: #e05555; --max-w: 760px;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 400; min-height: 100vh; overflow-x: hidden; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); z-index: 100; }
+    .logo { font-size: 1.1rem; font-weight: 700; text-decoration: none; color: var(--accent); }
+    .logo span { color: var(--text); }
+    nav { display: flex; gap: 2rem; }
+    nav a { font-size: .85rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .nav-icons { display: flex; align-items: center; gap: 1rem; }
+    .nav-icon { color: var(--muted); text-decoration: none; transition: color .2s; display: flex; align-items: center; }
+    .nav-icon:hover { color: var(--accent); }
+    .nav-icon svg { width: 18px; height: 18px; fill: currentColor; }
+    .search-btn { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: .45rem 1rem; cursor: pointer; transition: color .2s, border-color .2s; }
+    .search-btn svg { width: 16px; height: 16px; }
+    .search-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .search-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 200; align-items: flex-start; justify-content: center; padding-top: 8rem; }
+    .search-overlay.open { display: flex; }
+    .search-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; width: 100%; max-width: 560px; padding: 1.2rem; display: flex; gap: .8rem; align-items: center; }
+    .search-input { flex: 1; background: none; border: none; outline: none; font-family: 'Noto Sans JP', sans-serif; font-size: 1rem; color: var(--text); }
+    .search-input::placeholder { color: var(--muted); }
+    .search-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; line-height: 1; }
+
+    .article-wrap { max-width: var(--max-w); margin: 0 auto; padding: 3rem 2rem 6rem; animation: fadeUp .6s ease both; }
+    .article-meta { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .cat-badge { font-size: .72rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: .2rem .8rem; font-weight: 700; }
+    .article-date, .article-updated { font-size: .75rem; color: var(--muted); }
+    h1.article-title { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 1rem; }
+    h1.article-title .hl { color: var(--accent); }
+
+    .intro-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1.6rem 1.8rem; margin: 2rem 0; }
+    .intro-lead { font-size: .95rem; line-height: 1.9; color: var(--text); margin-bottom: 1rem; font-weight: 700; }
+    .intro-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+    .intro-list li { font-size: .92rem; color: var(--text); padding-left: 1.4rem; position: relative; line-height: 1.7; }
+    .intro-list li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .intro-conclusion { font-size: .92rem; line-height: 1.9; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+    .intro-conclusion strong { color: var(--accent); }
+
+    .reason-section { margin: 2.5rem 0; }
+    .reason-header { background: var(--red); color: #fff; border-radius: 8px 8px 0 0; padding: 1rem 1.4rem; display: flex; align-items: center; gap: .8rem; }
+    .reason-header-text { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+    .reason-body { background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; padding: 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .reason-bad { background: #fff5f5; border: 1px solid #ffd0d0; border-radius: 8px; padding: 1rem 1.2rem; }
+    .reason-bad-label { font-size: .72rem; font-weight: 700; color: var(--red); margin-bottom: .5rem; }
+    .reason-bad-list { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+    .reason-bad-list li { font-size: .88rem; color: var(--text); padding-left: 1.4rem; position: relative; line-height: 1.7; }
+    .reason-bad-list li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .reason-bad-note { font-size: .85rem; color: var(--red); margin-top: .6rem; font-weight: 700; }
+
+    .reason-good { background: #f0f4ff; border: 1px solid #c8d4ff; border-radius: 8px; padding: 1rem 1.2rem; }
+    .reason-good-label { font-size: .72rem; font-weight: 700; color: var(--accent); margin-bottom: .5rem; }
+    .reason-good-title { font-size: .92rem; font-weight: 700; color: var(--text); padding-left: 1.4rem; position: relative; margin-bottom: .8rem; }
+    .reason-good-title::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .criteria-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-bottom: .8rem; }
+    .criteria-list li { font-size: .88rem; color: var(--text); padding-left: 1.6rem; position: relative; line-height: 1.7; }
+    .criteria-list li::before { content: '✔'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: .15rem; }
+    .criteria-note { font-size: .85rem; color: var(--muted); padding-left: 1.4rem; position: relative; }
+    .criteria-note::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .reason-simple { background: #f8f9fa; border-radius: 8px; padding: .8rem 1.2rem; }
+    .reason-simple-label { font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+    .reason-simple-text { font-size: .92rem; font-weight: 700; color: var(--text); padding-left: 1.4rem; position: relative; }
+    .reason-simple-text::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .summary-section { background: var(--surface); border: 2px solid var(--accent); border-radius: 10px; padding: 1.8rem 2rem; margin: 3rem 0 1rem; }
+    .summary-title { font-size: .82rem; color: var(--accent); margin-bottom: 1rem; font-weight: 700; }
+    .summary-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; }
+    .summary-list li { font-size: .92rem; color: var(--text); line-height: 1.8; padding-left: 1.6rem; position: relative; font-weight: 700; }
+    .summary-list li::before { content: '✔'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: .15rem; }
+    .summary-note { font-size: .88rem; color: var(--muted); padding-left: 1.4rem; position: relative; }
+    .summary-note::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .next-action { margin: 2.5rem 0 1rem; padding: 1.4rem 1.6rem; background: #f8f9ff; border: 1px solid #dde3ff; border-radius: 8px; }
+    .next-action-title { font-size: .78rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; }
+    .next-action-links { display: flex; flex-direction: column; gap: .6rem; }
+    .next-action-link { display: flex; align-items: center; gap: .6rem; font-size: .88rem; font-weight: 700; color: var(--text); text-decoration: none; padding: .5rem .8rem; border-radius: 6px; background: #fff; border: 1px solid var(--border); transition: border-color .2s, color .2s; }
+    .next-action-link:hover { border-color: var(--accent); color: var(--accent); }
+    .next-action-link .icon { font-size: .9rem; }
+
+    .share-section { margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .share-label { font-size: .78rem; color: var(--muted); margin-bottom: 1rem; font-weight: 700; }
+    .share-buttons { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .share-btn { display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700; padding: .5rem 1.2rem; text-decoration: none; transition: opacity .2s; color: #fff; border: none; cursor: pointer; border-radius: 6px; }
+    .share-btn:hover { opacity: .8; }
+    .share-btn.x { background: #000; }
+    .share-btn.copy { background: var(--accent); }
+
+    .riot-notice { font-size: .72rem; line-height: 1.7; color: var(--muted); border-top: 1px solid var(--border); padding: 1.2rem 2rem; text-align: center; opacity: .8; }
+    footer { border-top: 1px solid var(--border); padding: 2rem; display: flex; justify-content: space-between; align-items: center; max-width: calc(var(--max-w) + 4rem); margin: 0 auto; width: 100%; }
+    .footer-logo { font-size: .88rem; font-weight: 700; color: var(--accent); opacity: .7; }
+    .footer-copy { font-size: .75rem; color: var(--muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 700px) {
+      header { padding: 1rem 1.2rem; }
+      nav { gap: 1rem; }
+      .article-wrap { padding: 2rem 1.2rem 5rem; }
+      .riot-notice { padding: 1rem 1.2rem; }
+      .reason-body { padding: 1.2rem 1rem; }
+      .summary-section { padding: 1.4rem 1.2rem; }
+    }
+    /* ===== 自動記事用の共通パーツ ===== */
+    .lead { font-size: .95rem; line-height: 1.9; margin: 1.5rem 0; }
+    .sec { margin: 2.8rem 0; }
+    .sec h2 { font-size: 1.2rem; font-weight: 700; padding: .7rem 1rem; border-left: 5px solid var(--accent); background: #fff; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem; }
+    .sec h3 { font-size: 1rem; font-weight: 700; margin: 1.6rem 0 .6rem; color: var(--accent); }
+    .sec p { font-size: .93rem; line-height: 1.95; margin-bottom: 1rem; }
+    .sec ul.dots { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .sec ul.dots li { font-size: .9rem; line-height: 1.8; padding-left: 1.4rem; position: relative; }
+    .sec ul.dots li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .tbl-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+    table.change-table { width: 100%; border-collapse: collapse; background: #fff; font-size: .86rem; }
+    table.change-table th, table.change-table td { border: 1px solid var(--border); padding: .6rem .8rem; text-align: left; line-height: 1.6; vertical-align: top; }
+    table.change-table th { background: #f0f4ff; font-weight: 700; white-space: nowrap; }
+    .tag { display: inline-block; font-size: .7rem; font-weight: 700; border-radius: 4px; padding: .1rem .55rem; color: #fff; margin-right: .3rem; white-space: nowrap; }
+    .tag.buff { background: #2f9e6e; } .tag.nerf { background: var(--red); } .tag.adjust { background: #e0a030; } .tag.new { background: var(--accent); }
+    .info-box { background: #f0f4ff; border: 1px solid #c8d4ff; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: .9rem; line-height: 1.8; }
+    .warn-box { background: #fff8eb; border: 1px solid #f5d9a0; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: .9rem; line-height: 1.8; }
+    .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin: 1rem 0; }
+    .build-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: .9rem 1rem; }
+    .build-card .bc-label { font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+    .build-card .bc-value { font-size: .9rem; font-weight: 700; line-height: 1.6; }
+    .source-box { margin: 2.5rem 0 1rem; padding: 1rem 1.2rem; border: 1px dashed var(--border); border-radius: 8px; font-size: .8rem; color: var(--muted); line-height: 1.8; }
+    .source-box a { color: var(--accent); word-break: break-all; }
+    .updated-note { font-size: .75rem; color: var(--muted); margin-top: -.5rem; margin-bottom: 1rem; }
+
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMJYZL6Y3Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KMJYZL6Y3Z');
+  </script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">MariGura <span>Hub</span></a>
+  <nav>
+    <a href="index.html">TOP</a>
+    <a href="articles.html" class="active">記事一覧</a>
+  </nav>
+  <div class="nav-icons">
+    <button class="search-btn" onclick="document.querySelector('.search-overlay').classList.add('open')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      検索
+    </button>
+    <a class="nav-icon" href="https://www.youtube.com/channel/UCNIQTigIQXtUQtB3td0AIrg" target="_blank" rel="noopener" title="YouTube">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="search-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="search-input" type="text" placeholder="記事を検索する...">
+    <button class="search-close" onclick="document.querySelector('.search-overlay').classList.remove('open')">✕</button>
+  </div>
+</div>
+
+<main class="article-wrap">
+
+  <div class="article-meta">
+    <span class="cat-badge">チャンピオン解説</span>
+    <span class="article-date">2026.12.23</span>
+    <span class="article-updated">最終更新：2026年12月23日</span>
+  </div>
+
+  <h1 class="article-title">ヴェイン解説<br><span class="hl">パッチ26.24でQ強化・初心者向けビルド</span></h1>
+
+<div class="intro-box">
+  <p class="intro-lead">ヴェインはこんな人におすすめ👇</p>
+  <ul class="intro-list">
+    <li>ADC(ボットレーンの射撃役)を本格的に練習したい人</li>
+    <li>序盤をがまんして、試合の後半に1人で戦況をひっくり返したい人</li>
+    <li>パッチ26.24でいちばん目立つ強化を受けたチャンピオンを試したい人</li>
+  </ul>
+  <p class="intro-conclusion"><strong>結論:ヴェインは「序盤は安全に育つ → Qで位置を変えながら殴る → 敵を壁に押しつけてEで止める」の3つを覚えるチャンピオンです。</strong></p>
+</div>
+
+<p class="lead">ヴェインは、公式ページでマークスマン/アサシン、難易度「高」とされているチャンピオンです。正直に言うと、初めてLoLを触る人向けではありません。そのかわり、操作に慣れるほど強くなり、試合の後半には相手のタンクでも削りきれる力を持っています。パッチ26.24ではQ「タンブル」が強化されました。この記事では、強化の中身と、ヴェインで勝つための考え方をまとめます。</p>
+
+<section class="sec">
+  <h2>パッチ26.24で何が変わった?</h2>
+  <p>変更はQ「タンブル」の1か所だけです。転がったあとの通常攻撃に乗る追加ダメージが、すべてのランクで攻撃力の10%ぶん増えました。</p>
+  <div class="tbl-wrap"><table class="change-table">
+    <tr><th>項目</th><th>変更前</th><th>変更後</th></tr>
+    <tr><td><span class="tag buff">強化</span>Q タンブル 追加ダメージ</td><td>攻撃力の75/85/95/105/115%(+魔力の50%)</td><td>攻撃力の85/95/105/115/125%(+魔力の50%)</td></tr>
+  </table></div>
+<figure style="margin:1.8rem 0;">
+  <svg viewBox="0 0 560 300" width="100%" role="img" aria-label="ヴェインのQタンブルの追加ダメージ(攻撃力に対する割合)の変更前と変更後を、ランク1から5まで比べた棒グラフ。すべてのランクで10%ずつ増えている" style="display:block;max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e6ea;border-radius:10px;" font-family="inherit"><text x="20" y="30" font-size="16" font-weight="bold" fill="#1a1a2e">Q「タンブル」追加ダメージ(攻撃力の○%)</text><rect x="350" y="40" width="14" height="10" fill="#c5cbd3"/><text x="368" y="50" font-size="14" fill="#6c757d">変更前</text><rect x="430" y="40" width="14" height="10" fill="#2f9e6e"/><text x="448" y="50" font-size="14" fill="#2f9e6e">26.24</text><text x="20" y="76" font-size="15" fill="#1a1a2e">ランク1</text><rect x="110" y="60" width="225" height="16" rx="3" fill="#c5cbd3"/><text x="341" y="74" font-size="14" fill="#6c757d">75%</text><rect x="110" y="79" width="255" height="16" rx="3" fill="#2f9e6e"/><text x="371" y="93" font-size="14" fill="#2f9e6e" font-weight="bold">85%</text><text x="20" y="122" font-size="15" fill="#1a1a2e">ランク2</text><rect x="110" y="106" width="255" height="16" rx="3" fill="#c5cbd3"/><text x="371" y="120" font-size="14" fill="#6c757d">85%</text><rect x="110" y="125" width="285" height="16" rx="3" fill="#2f9e6e"/><text x="401" y="139" font-size="14" fill="#2f9e6e" font-weight="bold">95%</text><text x="20" y="168" font-size="15" fill="#1a1a2e">ランク3</text><rect x="110" y="152" width="285" height="16" rx="3" fill="#c5cbd3"/><text x="401" y="166" font-size="14" fill="#6c757d">95%</text><rect x="110" y="171" width="315" height="16" rx="3" fill="#2f9e6e"/><text x="431" y="185" font-size="14" fill="#2f9e6e" font-weight="bold">105%</text><text x="20" y="214" font-size="15" fill="#1a1a2e">ランク4</text><rect x="110" y="198" width="315" height="16" rx="3" fill="#c5cbd3"/><text x="431" y="212" font-size="14" fill="#6c757d">105%</text><rect x="110" y="217" width="345" height="16" rx="3" fill="#2f9e6e"/><text x="461" y="231" font-size="14" fill="#2f9e6e" font-weight="bold">115%</text><text x="20" y="260" font-size="15" fill="#1a1a2e">ランク5</text><rect x="110" y="244" width="345" height="16" rx="3" fill="#c5cbd3"/><text x="461" y="258" font-size="14" fill="#6c757d">115%</text><rect x="110" y="263" width="375" height="16" rx="3" fill="#2f9e6e"/><text x="491" y="277" font-size="14" fill="#2f9e6e" font-weight="bold">125%</text></svg>
+  <figcaption style="font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;">図1:Q「タンブル」の追加ダメージの変化(公式パッチノート26.24をもとに作成。魔力の50%ぶんは変更なし)</figcaption>
+</figure>
+  <ul class="dots">
+    <li>👉 Qは戦闘中に何度も使うスキル。1回あたりは小さな差でも、戦い全体ではダメージがしっかり増えます</li>
+    <li>👉 公式パッチノートの開発チームのコメントでは、Worlds(世界大会)での活躍が比較的控えめだったので、強化してもトップレーンで強くなりすぎないと判断した、という説明でした</li>
+    <li>👉 序盤が弱いという性格は変わっていません。「強化されたから序盤から攻められる」わけではない点に注意</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>強みと弱み</h2>
+  <h3>強み</h3>
+  <ul class="dots">
+    <li>👉 W「シルバーボルト」で、相手の最大体力に応じた確定ダメージ(防御で減らないダメージ)を与えられる。体力の多いタンクほど効く</li>
+    <li>👉 Qで転がって攻撃を避けたり、射程の調整ができる</li>
+    <li>👉 E「パニッシュメント」で敵を押し出し、壁に当てればスタンさせられる。近づいてくる相手を追い払える</li>
+    <li>👉 R「ファイナルアワー」中は攻撃力が上がり、Qを使うと1秒間見えなくなる。集団戦で狙われにくくなる</li>
+  </ul>
+  <h3>弱み</h3>
+  <ul class="dots">
+    <li>👉 通常攻撃の射程が550と、ADCの中では短め。射程の長い相手にはレーン戦で削られやすい</li>
+    <li>👉 アイテムがそろうまで弱い。序盤に倒されすぎると、後半の強さまでたどり着けない</li>
+    <li>👉 Qで前に転がりすぎると、そのまま敵に囲まれる。位置取りのミスがすぐ負けにつながる</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>スキル解説(ここだけ押さえればOK)</h2>
+  <h3>固有スキル:ナイトハンター</h3>
+  <p>近くにいる見えている敵チャンピオンのほうへ向かって動くと、移動速度が上がります(+30)。R「ファイナルアワー」中は、この効果が3倍(+90)になります。</p>
+  <ul class="dots">
+    <li>👉 逃げる敵を追いかけるときに効く。追撃が得意なチャンピオンだと覚えておけばOK</li>
+  </ul>
+  <h3>Q:タンブル</h3>
+  <p>選んだ方向に決まった距離だけ転がり、3秒以内の次の通常攻撃に追加ダメージを乗せます。今回強化されたのがこのスキルです。</p>
+  <ul class="dots">
+    <li>👉 基本は「通常攻撃 → Q → 通常攻撃」。攻撃と攻撃の間にQをはさむと、ダメージを出しながら動けます</li>
+    <li>👉 敵に向かって転がるより、横や後ろに転がって距離を保つほうが安全です</li>
+  </ul>
+  <h3>W:シルバーボルト</h3>
+  <p>持っているだけで効果があるスキルです。同じ相手に通常攻撃かスキルを当てるとスタックがたまり、3回目で相手の最大体力の4/5.5/7/8.5/10%の確定ダメージを与えます。</p>
+  <ul class="dots">
+    <li>👉 「同じ相手に3回当てる」が大事。攻撃する相手をころころ変えると、このダメージが出ません</li>
+  </ul>
+  <h3>E:パニッシュメント</h3>
+  <p>敵に重い矢を撃ち込んでダメージを与え、後ろに押し出します。押し出された敵が壁などの地形にぶつかると、追加ダメージを受けて1.5秒スタンします。</p>
+  <ul class="dots">
+    <li>👉 攻めに使うなら「敵の後ろに壁があるとき」だけ。何もない場所で撃つと、相手を遠ざけるだけになります</li>
+    <li>👉 守りにも強い。飛び込んできた近接チャンピオンを押し返して、距離を取り直せます</li>
+  </ul>
+  <h3>R:ファイナルアワー</h3>
+  <p>一定時間(8/10/12秒)、攻撃力が35/50/65上がります。効果中はQのクールダウンが短くなり(30/40/50%)、Qを使うと1秒間インビジブル(見えない状態)になります。</p>
+  <ul class="dots">
+    <li>👉 集団戦の始まりに使い、Qで透明になりながら攻撃を続けるのが基本の形です</li>
+  </ul>
+  <h3>スキルの上げ方</h3>
+  <p>u.ggの集計(パッチ26.24時点、エメラルド以上)では、レベル1〜3でQ→W→Eを1つずつ取り、そのあとはQ→W→Eの順に最大まで上げる形が一般的です。Rは取れるレベル(6・11・16)で必ず上げましょう。</p>
+</section>
+
+<section class="sec">
+  <h2>おすすめルーン・サモナースペル・ビルド</h2>
+  <p>u.ggのランク集計(エメラルド以上、パッチ26.24時点、2026年12月23日に確認)では、ボットレーンのヴェインの勝率は50.23%、ピック率5.3%、BAN率4.4%でした。ビルドはu.gg・op.gg・lolalyticsでよく使われている形をまとめています。</p>
+  <div class="build-grid">
+    <div class="build-card"><p class="bc-label">キーストーン</p><p class="bc-value">リーサルテンポ(栄華メイン)</p></div>
+    <div class="build-card"><p class="bc-label">サブツリー</p><p class="bc-value">不滅</p></div>
+    <div class="build-card"><p class="bc-label">サモナースペル</p><p class="bc-value">フラッシュ + バリア</p></div>
+    <div class="build-card"><p class="bc-label">初期アイテム</p><p class="bc-value">ドラン ブレード + 体力ポーション</p></div>
+    <div class="build-card"><p class="bc-label">コアアイテム(この順)</p><p class="bc-value">ルインドキング ブレード → グインソー レイジブレード → テルミヌス</p></div>
+    <div class="build-card"><p class="bc-label">ブーツ</p><p class="bc-value">バーサーカー ブーツ</p></div>
+  </div>
+  <ul class="dots">
+    <li>👉 リーサルテンポは、戦い続けるほど攻撃速度が上がるルーン。通常攻撃を何度も当てるヴェインと相性がいい</li>
+    <li>👉 ルインドキング ブレードは、相手の体力に応じたダメージが出るアイテム。Wの確定ダメージと同じく、体力の多い相手に強い</li>
+    <li>👉 グインソー レイジブレードは、通常攻撃の回数を増やすほど強くなる。Wのスタックを早くためられるのがヴェインと合う理由です</li>
+    <li>👉 lolalyticsの集計では、ヴェインの試合のうちボットレーンが約7割。残りはトップなどで使われています。この記事はボットレーンの前提です</li>
+  </ul>
+  <div class="info-box">この記事ではキーストーンとルーンツリーだけを載せています。下位ルーンは、ゲーム内の推奨ルーンページなどで補ってください。勝率・ピック率はパッチやランク帯、サイトによって変わります。数字よりも「なぜそのアイテムなのか」を覚えておくと、パッチが変わっても応用できます。</div>
+</section>
+
+<section class="sec">
+  <h2>立ち回り(序盤・中盤・集団戦)</h2>
+  <h3>序盤(レーン戦):倒されないことが最優先</h3>
+  <ul class="dots">
+    <li>👉 ミニオンのラストヒット(最後の一撃でゴールドをもらう)に集中する。無理な打ち合いはしない</li>
+    <li>👉 射程の長い相手には、ミニオンを取りに前へ出たときに削られやすい。体力が減ったら早めに帰還する</li>
+    <li>👉 敵の後ろに壁があるときは、E(壁スタン)からの反撃を狙えるチャンス。サポートと一緒に攻める</li>
+  </ul>
+  <h3>中盤(アイテム1〜2個):少しずつ前に出る</h3>
+  <ul class="dots">
+    <li>👉 ルインドキング ブレードがそろうと、1対1でも戦える場面が増えてくる</li>
+    <li>👉 ドラゴンなどの目標(オブジェクト)の前は、味方と一緒に動く。1人でサイドレーンに残りすぎない</li>
+    <li>👉 視界のない場所に1人で入らない。ヴェインは捕まると逃げにくいチャンピオンです</li>
+  </ul>
+  <h3>集団戦:いちばん近い敵を、安全な位置から殴る</h3>
+  <ul class="dots">
+    <li>👉 ADCの仕事は「生きて攻撃し続けること」。届く範囲の敵を、味方の後ろから攻撃する</li>
+    <li>👉 Rを使ったら、Qで透明になりながら位置を変えて攻撃を続ける</li>
+    <li>👉 飛び込んできた敵には、Eで押し返すかQで距離を取る。慌てて逃げるより、まず距離を作ることを考える</li>
+  </ul>
+  <div class="warn-box">よくある失敗:Qの強化で火力が上がっても、Qで敵の真ん中に転がり込むと一瞬で倒されます。「Qは敵から離れる向き、または横向き」を基本にしましょう。</div>
+</section>
+
+<div class="summary-section">
+  <p class="summary-title">🎯 まとめ(ここだけ覚えればOK)</p>
+  <ul class="summary-list">
+    <li>ヴェインは難易度「高」のADC。序盤をがまんして、後半に強くなるチャンピオン</li>
+    <li>パッチ26.24でQ「タンブル」の追加ダメージが、すべてのランクで攻撃力の10%ぶん強化された</li>
+    <li>Wは同じ相手に3回当てて確定ダメージ。Eは敵の後ろに壁があるときに使う</li>
+    <li>ルーンはリーサルテンポ、スペルはフラッシュ+バリア、コアはルインドキング ブレードから(パッチ26.24時点の集計)</li>
+  </ul>
+  <p class="summary-note">まずはノーマル戦やプラクティスツールで「通常攻撃 → Q → 通常攻撃」のリズムに慣れるところから始めてみてください。</p>
+</div>
+
+  <div class="source-box">
+    <strong>参考・出典</strong><br>
+    ・<a href="https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes/" target="_blank" rel="noopener">リーグ・オブ・レジェンド パッチノート 26.24(公式)</a><br>
+    ・<a href="https://www.leagueoflegends.com/ja-jp/champions/vayne/" target="_blank" rel="noopener">ヴェイン チャンピオンページ(公式)</a><br>
+    ・<a href="https://u.gg/lol/ja_jp/champions/vayne/build/adc" target="_blank" rel="noopener">ヴェイン 統計・ビルド(u.gg、パッチ26.24時点)</a><br>
+    ・<a href="https://www.op.gg/champions/vayne/build/adc?region=global&amp;tier=emerald_plus" target="_blank" rel="noopener">Vayne ビルド(op.gg)</a><br>
+    ・<a href="https://lolalytics.com/lol/vayne/build/" target="_blank" rel="noopener">Vayne ビルド(lolalytics)</a><br>
+    ・<a href="https://wiki.leagueoflegends.com/en-us/Vayne" target="_blank" rel="noopener">Vayne - League of Legends Wiki(数値の照合用)</a><br>
+  </div>
+
+</main>
+
+<div class="riot-notice">
+  MariGura Hub was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.<br>MariGura Hubは、Riot Gamesの「Legal Jibber Jabber」ポリシーに基づき、Riot Gamesが所有する素材を使って作られています。Riot Gamesは本サイトを支持・後援していません。League of Legends © Riot Games, Inc.
+</div>
+
+<footer>
+  <span class="footer-logo">MariGura Hub</span>
+  <span class="footer-copy">© 2026 MariGura Hub — ゲーム攻略・レビュー</span>
+  <a href="privacy.html" style="color:var(--muted);font-size:.75rem;text-decoration:none;margin-left:1rem;">プライバシーポリシー・免責事項</a>
+</footer>
+
+</body>
+</html>
