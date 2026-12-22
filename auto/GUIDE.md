@@ -33,8 +33,9 @@
 
 ## 3. 禁止事項(Riotの規約・Googleの方針)
 
-- Riotのロゴ・商標画像を使わない。Riot公式サイトやData Dragonの画像を直リンクしない(publish.py が外部画像を拒否する)。
-- 免責表記(riot-notice)はテンプレートに入っているので消さない。
+- Riotのロゴ・商標(LoLのロゴ、Riotのロゴなど)が入った画像は使わない。
+- Riot公式サイトやData Dragonの画像を直リンクしない(publish.py が外部画像を拒否する)。
+- 免責表記(riot-notice。Riotの「Legal Jibber Jabber」ポリシーに基づく文言)はテンプレートに入っているので消さない。
 - 他サイトの記事の焼き直しや、中身の薄い水増し記事にしない。毎回「この記事でしかわからない視点」(初心者がどう動けばいいか、など)を入れる。
 - 煽りタイトル・事実と違うタイトルにしない。
 
@@ -95,6 +96,35 @@
 ```
 
 `<script>`・`<iframe>`・外部画像・onclick などは使わない。
+
+### 図・画像(あると分かりやすい。無理に入れなくてよい)
+
+記事1本につき0〜4枚まで。「文章だけだと分かりにくい所」にだけ入れる。
+
+**① 自作の図(インラインSVG)**:流れ・比較・数値の変化など。中の数値・名前は情報源にあるものだけ使う。図の中の文字は本文の文字数に数えない。
+
+```html
+<figure style="margin:1.8rem 0;">
+  <svg viewBox="0 0 560 240" width="100%" role="img" aria-label="図の内容の説明" style="display:block;max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e6ea;border-radius:10px;" font-family="inherit">…</svg>
+  <figcaption style="font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;">図1:…(公式の○○をもとに作成)</figcaption>
+</figure>
+```
+色はサイトに合わせる(青 #4a6cf7、強化 #2f9e6e、弱体化 #e05555、文字 #1a1a2e、薄い文字 #6c757d)。スマホでも読めるよう、文字は14px以上(viewBox 幅560基準)。
+
+**② 公式の画像**(Riotの「Legal Jibber Jabber」ポリシーの範囲で使う。2026-12-22 先生了承):
+- 使ってよいのは、公式記事・パッチノートの説明用の画像(スキンの見本、ゲーム画面、説明図など)。**ロゴ・商標が入った画像は使わない**(必ず画像を開いて確認する)。
+- 直リンクせず、`images/` に保存して相対パスで入れる。ファイル名は `images/YYYYMMDD-短い英語.png` など。重い画像(500KB超)は縮小する。
+- `alt` を付け、キャプションに **「画像:Riot Games(出典の記事名)」** と書く(publish.py がチェックする)。
+- 画像を貼るだけにしない。何を見ればいいかを本文で解説する。
+- Riotから削除を求められたら、すぐに外す。
+- 画像をダウンロードできない(作業環境から接続できない)ときは、使わずに ① の自作の図にする。
+
+```html
+<figure style="margin:1.8rem 0;">
+  <img src="images/20261222-ranked-rush-champselect.png" alt="チャンピオン選択画面で敵のロールが表示されている様子" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;">
+  <figcaption style="font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;">画像:Riot Games(/dev:ランクラッシュ)</figcaption>
+</figure>
+```
 
 ---
 
