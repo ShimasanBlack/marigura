@@ -34,7 +34,7 @@ REQUIRED = ["type", "topic_key", "filename", "title", "category", "description",
 TYPES = {"patch", "champion", "news"}
 MIN_BODY_CHARS = 1500  # タグを除いた本文の最低文字数
 FORBIDDEN = [r"<script", r"<iframe", r"onerror\s*=", r"onclick\s*=", r"javascript:",
-             r"<img[^>]+src=[\"']https?://"]  # 外部画像の直リンク(Riot素材など)は禁止
+             r"<img[^>]+src=[\"']https?://"]  # 外部画像の直リンクは禁止(画像は images/ に保存して使う)
 
 
 def fail(msg):
@@ -47,6 +47,8 @@ def js_str(s):
 
 
 def text_len(html):
+    # 図(<svg>)の中の文字は本文の文字数に数えない
+    html = re.sub(r"<svg.*?</svg>", "", html, flags=re.S | re.I)
     return len(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", html)))
 
 
@@ -90,6 +92,17 @@ def validate(d, history, update):
     for pat in FORBIDDEN:
         if re.search(pat, d["body_html"], re.I):
             fail(f"本文に使えないタグ・属性が含まれています: {pat}")
+    for m in re.finditer(r"<img\b[^>]*>", d["body_html"], re.I):
+        tag = m.group(0)
+        src = re.search(r"src=[\"']([^\"']+)", tag)
+        if not src or not src.group(1).startswith("images/"):
+            fail(f"画像は images/ フォルダに保存して、相対パス(images/...)で入れてください: {tag[:80]}")
+        if not (ROOT / src.group(1)).exists():
+            fail(f"画像ファイルがありません: {src.group(1)}")
+        if not re.search(r"alt=[\"'][^\"']+", tag):
+            fail(f"画像には alt(何の画像かの説明)を付けてください: {src.group(1)}")
+    if re.search(r"<img\b", d["body_html"], re.I) and not re.search(r"画像[:：]", d["body_html"]):
+        fail("画像を使うときは、キャプション(figcaption)に「画像:Riot Games」のように出典を書いてください")
     if not isinstance(d["sources"], list) or not all(s.get("url", "").startswith("https://") for s in d["sources"]):
         fail("sources は [{\"title\":..., \"url\":\"https://...\"}] のリストにしてください")
     if not isinstance(d["tags"], list) or not (1 <= len(d["tags"]) <= 3):
