@@ -1,0 +1,54 @@
+{
+  "type": "champion",
+  "topic_key": "champ-varus",
+  "filename": "lol-champ-varus.html",
+  "title": "ヴァルス解説【ユン・タル→覇王のブラッドメイル型ビルド】",
+  "title_html": "ヴァルス解説<br><span class=\"hl\">ユン・タル→覇王のブラッドメイル型ビルド</span>",
+  "category": "チャンピオン解説",
+  "description": "LoLのヴァルスで「ユン・タル ワイルドアロー → 覇王のブラッドメイル」と進むビルドを初心者向けに解説。2つのアイテムをこの順で買う理由、ルーン・スペル、パッチ26.24時点の統計、立ち回りをまとめました。",
+  "excerpt": "ヴァルスの「ユン・タル ワイルドアロー → 覇王のブラッドメイル」ビルドを解説。なぜこの2つを、この順番で買うのかを初心者向けにまとめます。",
+  "tags": [
+    "ヴァルス",
+    "ADC",
+    "ビルド"
+  ],
+  "sources": [
+    {
+      "title": "ヴァルス チャンピオンページ(公式)",
+      "url": "https://www.leagueoflegends.com/ja-jp/champions/varus/"
+    },
+    {
+      "title": "リーグ・オブ・レジェンド パッチノート 26.22(公式、覇王のブラッドメイルの変更)",
+      "url": "https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-22-notes/"
+    },
+    {
+      "title": "リーグ・オブ・レジェンド パッチノート 26.15(公式、ユン・タル ワイルドアローの変更)",
+      "url": "https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-15-notes"
+    },
+    {
+      "title": "Varus ビルド(op.gg、パッチ26.24時点・エメラルド以上)",
+      "url": "https://www.op.gg/champions/varus/build/adc"
+    },
+    {
+      "title": "ヴァルス ビルド(lolalytics、パッチ26.24時点)",
+      "url": "https://lolalytics.com/ja/lol/varus/build/?tier=all"
+    },
+    {
+      "title": "Varus - League of Legends Wiki(スキルの照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Varus"
+    },
+    {
+      "title": "Overlord's Bloodmail - League of Legends Wiki(効果の照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Overlord%27s_Bloodmail"
+    },
+    {
+      "title": "Yun Tal Wildarrows(Rift Patch Notes、効果の照合用)",
+      "url": "https://www.riftpatchnotes.com/lol/item/yun-tal-wildarrows"
+    },
+    {
+      "title": "Gluttonous Greaves(Rift Patch Notes、効果の照合用)",
+      "url": "https://www.riftpatchnotes.com/lol/item/gluttonous-greaves"
+    }
+  ],
+  "body_html": "<div class=\"intro-box\">\n  <p class=\"intro-lead\">この記事はこんな人におすすめ👇</p>\n  <ul class=\"intro-list\">\n    <li>ヴァルスでボットレーン(ADC)をやってみたい人</li>\n    <li>「ユン・タル ワイルドアロー → 覇王のブラッドメイル」というビルドを見かけて、理由が気になった人</li>\n    <li>ADCなのにすぐ倒されてしまう人</li>\n  </ul>\n  <p class=\"intro-conclusion\"><strong>結論:1つ目のユン・タルで「攻撃速度」と「育つクリティカル」を手に入れ、2つ目のブラッドメイルで「体力」と「攻撃力」を足す。殴り続けながら倒れにくくする組み立てです。</strong></p>\n</div>\n\n<p class=\"lead\">ヴァルスは、公式ページでマークスマン/メイジ、難易度「低」とされているチャンピオンです。弓で遠くから矢を撃ちこみ、Rで敵をまとめて捕まえられます。この記事では、ヴァルスのビルドの中でも「ユン・タル ワイルドアロー → 覇王のブラッドメイル」の順に買う型を取り上げ、なぜこの2つを、この順番で買うのかを解説します。</p>\n\n<section class=\"sec\">\n  <h2>このビルドはどれくらい使われている?</h2>\n  <p>op.gg(パッチ26.24時点、エメラルド以上、ボットレーン)で、コアアイテム3つの組み合わせを確認しました。</p>\n  <div class=\"tbl-wrap\"><table class=\"change-table\">\n    <tr><th>コアの組み合わせ</th><th>採用率</th><th>勝率(試合数)</th></tr>\n    <tr><td>ユン・タル ワイルドアロー/覇王のブラッドメイル/ルナーン ハリケーン</td><td>3.37%</td><td>57.67%(860試合)</td></tr>\n    <tr><td>いちばん多い組み合わせ(攻撃速度型、テルミヌスで3つ目)</td><td>51.18%</td><td>54.16%(13,052試合)</td></tr>\n  </table></div>\n  <ul class=\"dots\">\n    <li>使う人はまだ少数派。そのかわり、出ている勝率は高めです</li>\n    <li>lolalytics(パッチ26.24時点、全ランク)でも、ユン・タル → ブーツ → ブラッドメイルの順がコアビルドとして表示されていました</li>\n    <li>ヴァルス全体の勝率は50.16%(op.gg、同じ条件)。このビルドだけ勝率が高いのは、試合数が少ないことと、「3つ目まで買えた試合=有利な試合」が多いことも理由として考えられます。数字だけで「最強」とは言えません</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>強みと弱み</h2>\n  <h3>強み</h3>\n  <ul class=\"dots\">\n    <li>通常攻撃の射程が575と長め。Q「乾坤一擲」は溜めるほど遠くまで届き、離れた所から削れる</li>\n    <li>R「穢れの連鎖」で最初に当たった敵を2秒間その場に止め、近くの敵にも広がる。集団戦の始まりを作れる</li>\n    <li>E「滅びの矢雨」には敵の回復を減らす効果がある</li>\n  </ul>\n  <h3>弱み</h3>\n  <ul class=\"dots\">\n    <li>逃げるためのスキルがない。近づかれると倒されやすい</li>\n    <li>Qを溜めている間は移動が遅くなる。溜めすぎると狙われる</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>スキル解説(このビルドに関係する所だけ)</h2>\n  <h3>固有スキル:復讐の化身</h3>\n  <p>敵を倒すと一定時間攻撃速度が上がり、さらに「増えた攻撃速度」に応じて攻撃力と魔力も上がります。チャンピオンを倒したときは、効果がもっと大きくなります。</p>\n  <h3>W:枯死の矢筒</h3>\n  <p>通常攻撃で敵にスタック(印)を最大3つためます。スタックがある敵にQ・E・Rを当てると破裂して、相手の最大体力に応じた魔法ダメージになります。</p>\n  <ul class=\"dots\">\n    <li>基本の流れは「通常攻撃でスタックをためる → スキルで破裂させる」。だから通常攻撃の速さが大事です</li>\n  </ul>\n  <h3>Q:乾坤一擲 / E:滅びの矢雨</h3>\n  <p>どちらも「増加攻撃力(アイテムなどで増えた攻撃力)」でダメージが伸びます。アイテムで攻撃力を足すほど、スキルの一撃が重くなります。</p>\n</section>\n\n<section class=\"sec\">\n  <h2>なぜこの2つを、この順番で買うの?</h2>\n<figure style=\"margin:1.8rem 0;\">\n  <svg viewBox=\"0 0 560 250\" width=\"100%\" role=\"img\" aria-label=\"ビルドの順番の図。1つ目のユン・タル ワイルドアローで攻撃速度とクリティカルを得て、Wのスタックをためやすくする。2つ目の覇王のブラッドメイルで体力と攻撃力を得て、倒れにくくなりQとEも強くなる\" style=\"display:block;max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e6ea;border-radius:10px;\" font-family=\"inherit\"><rect x=\"20\" y=\"30\" width=\"235\" height=\"190\" rx=\"10\" fill=\"#eef1fe\" stroke=\"#4a6cf7\"/><text x=\"137\" y=\"58\" font-size=\"15\" font-weight=\"bold\" fill=\"#4a6cf7\" text-anchor=\"middle\">① ユン・タル</text><text x=\"137\" y=\"78\" font-size=\"15\" font-weight=\"bold\" fill=\"#4a6cf7\" text-anchor=\"middle\">ワイルドアロー</text><text x=\"36\" y=\"110\" font-size=\"14\" fill=\"#1a1a2e\">攻撃力50・攻撃速度45%</text><text x=\"36\" y=\"136\" font-size=\"14\" fill=\"#1a1a2e\">殴るほどクリティカル率</text><text x=\"36\" y=\"156\" font-size=\"14\" fill=\"#1a1a2e\">が増える(最大25%)</text><text x=\"36\" y=\"190\" font-size=\"14\" fill=\"#2f9e6e\" font-weight=\"bold\">→ Wのスタックが早くたまる</text><text x=\"280\" y=\"132\" font-size=\"26\" fill=\"#6c757d\" text-anchor=\"middle\">▶</text><rect x=\"305\" y=\"30\" width=\"235\" height=\"190\" rx=\"10\" fill=\"#fdeeee\" stroke=\"#e05555\"/><text x=\"422\" y=\"58\" font-size=\"15\" font-weight=\"bold\" fill=\"#e05555\" text-anchor=\"middle\">② 覇王の</text><text x=\"422\" y=\"78\" font-size=\"15\" font-weight=\"bold\" fill=\"#e05555\" text-anchor=\"middle\">ブラッドメイル</text><text x=\"321\" y=\"110\" font-size=\"14\" fill=\"#1a1a2e\">攻撃力40・体力550</text><text x=\"321\" y=\"136\" font-size=\"14\" fill=\"#1a1a2e\">増加体力に応じて攻撃力</text><text x=\"321\" y=\"156\" font-size=\"14\" fill=\"#1a1a2e\">体力が減るほど攻撃力</text><text x=\"321\" y=\"190\" font-size=\"14\" fill=\"#2f9e6e\" font-weight=\"bold\">→ 倒れにくく、Q・Eも重く</text></svg>\n  <figcaption style=\"font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;\">図1:2つのアイテムの役割(公式パッチノート26.15・26.22とLoL Wikiの数値をもとに作成)</figcaption>\n</figure>\n  <h3>1つ目:ユン・タル ワイルドアロー</h3>\n  <p>攻撃力50と攻撃速度45%がつきます(26.15で攻撃速度が40%→45%に強化)。さらに2つの効果があります。</p>\n  <ul class=\"dots\">\n    <li><strong>通常攻撃のたびにクリティカル率が永久に増える</strong>(遠距離は1回0.2%、最大25%)。最大まで125回の攻撃が必要なので、<strong>早く買うほど早く育つ</strong>。これが1つ目に買う一番の理由です</li>\n    <li><strong>敵チャンピオンを殴ると6秒間、攻撃速度が30%上がる</strong>(クールダウン30秒。攻撃が当たるたびに1秒、クリティカルなら2秒短くなる)。クリティカル率が育つほど回りやすくなります。打ち合いの最初にWのスタックを素早く3つためられます</li>\n    <li>固有スキルは「増えた攻撃速度」に応じて攻撃力も上がるので、攻撃速度のアイテムと相性が良いです</li>\n  </ul>\n  <h3>2つ目:覇王のブラッドメイル</h3>\n  <p>攻撃力40と体力550がつきます(26.22で攻撃力が30→40に強化。その代わり「報復」の上限は12%→10%に下がりました)。</p>\n  <ul class=\"dots\">\n    <li><strong>増加体力の2.5%ぶん攻撃力が上がる</strong>。このアイテムの体力550だけでも、約14の攻撃力になります</li>\n    <li><strong>「報復」:減った体力に応じて、合計攻撃力が最大10%上がる</strong>。ピンチのときほど火力が出ます</li>\n    <li>ヴァルスは逃げるスキルがないので、体力で「1回では倒されない」状態を作るのが大事。ここで買う意味が大きいです</li>\n  </ul>\n  <div class=\"info-box\">順番の考え方:まず「ダメージを出す力」と「育つクリティカル」を先に用意し、敵もアイテムがそろって狙われやすくなる中盤に、体力で身を守る。逆の順番だと、クリティカルが育つのが遅くなります。</div>\n</section>\n\n<section class=\"sec\">\n  <h2>おすすめルーン・スペル・ビルド</h2>\n  <div class=\"build-grid\">\n    <div class=\"build-card\"><p class=\"bc-label\">キーストーン</p><p class=\"bc-value\">リーサルテンポ</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サモナースペル</p><p class=\"bc-value\">フラッシュ+バリア</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">初期アイテム</p><p class=\"bc-value\">ドラン ボウ+体力ポーション×2</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">コア</p><p class=\"bc-value\">ユン・タル ワイルドアロー → グラトナス ブーツ → 覇王のブラッドメイル</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">3つ目の例</p><p class=\"bc-value\">ルナーン ハリケーン</p></div>\n  </div>\n  <ul class=\"dots\">\n    <li>キーストーン・スペル・初期アイテムは、op.gg(パッチ26.24時点、エメラルド以上)でヴァルス全体でいちばん多く選ばれていたもの。リーサルテンポの採用率は69.61%でした</li>\n    <li>グラトナス ブーツは、全能吸血4%(与えたダメージの一部で体力が回復する効果)がつく靴。敵チャンピオンのキルに関わるたびに0.6%ずつ増え、最大10回で+6%になります。ブラッドメイルの体力と組み合わせると粘り強くなります。op.gg同条件で採用率35.75%・勝率54.14%</li>\n    <li>サブのルーンは、このビルドとの組み合わせまで確かめきれなかったため、この記事では書きません。迷ったら、op.ggのヴァルスのページでよく選ばれているサブの組み合わせをそのまま使うのが手軽です</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>立ち回り</h2>\n  <h3>序盤</h3>\n  <ul class=\"dots\">\n    <li>通常攻撃でWのスタックをためてから、Qを当てて破裂させる。この基本だけで削り合いに勝てます</li>\n    <li>Qは溜めすぎない。半分くらいで撃っても十分届きます</li>\n  </ul>\n  <h3>中盤</h3>\n  <ul class=\"dots\">\n    <li>ユン・タルを買ったら、ミニオンやモンスターもどんどん殴ってクリティカル率を育てる</li>\n    <li>ブラッドメイルを買うまでは無理をしない。体力がそろってから前に出ます</li>\n  </ul>\n  <h3>集団戦</h3>\n  <ul class=\"dots\">\n    <li>Rは近づいてくる敵に当てて、味方が攻撃する時間を作る</li>\n    <li>体力が多くても、一番前には出ない。届くいちばん近い敵を殴り続けるのが仕事です</li>\n  </ul>\n</section>\n\n<div class=\"summary-section\">\n  <p class=\"summary-title\">🎯 まとめ(ここだけ覚えればOK)</p>\n  <ul class=\"summary-list\">\n    <li>ユン・タル ワイルドアローは「殴るほど育つ」ので最初に買う</li>\n    <li>覇王のブラッドメイルで体力と攻撃力を足し、倒れにくくする</li>\n    <li>基本は「通常攻撃でWをためて、Qで破裂」</li>\n    <li>採用率は少数派(op.gg、パッチ26.24時点で3.37%)。数字だけでなく、自分の試合で倒されにくくなったかを見て判断しよう</li>\n  </ul>\n  <p class=\"summary-note\">統計の数字は2026年12月24日に確認したものです。パッチが変わると変わることがあります。</p>\n</div>"
+}
