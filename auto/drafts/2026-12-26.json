@@ -1,0 +1,46 @@
+{
+  "type": "champion",
+  "topic_key": "champ-kennen",
+  "filename": "lol-champ-kennen.html",
+  "title": "ケネン解説【パッチ26.24でE・R強化・初心者向けビルド】",
+  "title_html": "ケネン解説<br><span class=\"hl\">パッチ26.24でE・R強化・初心者向けビルド</span>",
+  "category": "チャンピオン解説",
+  "description": "パッチ26.24でEとRが強化されたケネンを初心者向けに解説。変更点、強みと弱み、スキルの使い方、統計サイトで確認したルーン・ビルド、レーン戦から集団戦までの立ち回りをまとめました。",
+  "excerpt": "EとRが強化されたトップのケネン。刻印3つでスタン、Rで集団戦を決める基本をまとめました。",
+  "tags": [
+    "ケネン",
+    "トップ",
+    "26.24"
+  ],
+  "sources": [
+    {
+      "title": "リーグ・オブ・レジェンド パッチノート 26.24(公式)",
+      "url": "https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes/"
+    },
+    {
+      "title": "ケネン チャンピオンページ(公式)",
+      "url": "https://www.leagueoflegends.com/ja-jp/classic/champions/kennen/"
+    },
+    {
+      "title": "ケネン 統計・ビルド トップ(u.gg、パッチ26.24時点)",
+      "url": "https://u.gg/lol/ja_jp/champions/kennen/build"
+    },
+    {
+      "title": "ケネン トップ ビルド(metasrc、パッチ26.24)",
+      "url": "https://www.metasrc.com/ja/lol/tr/build/kennen/top"
+    },
+    {
+      "title": "Kennen - League of Legends Wiki(スキルの仕組みの照合用)",
+      "url": "https://wiki.leagueoflegends.com/Kennen"
+    },
+    {
+      "title": "Zhonya's Hourglass - League of Legends Wiki(効果の照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Zhonya%27s_Hourglass"
+    },
+    {
+      "title": "Hextech Rocketbelt(u.gg、効果の照合用)",
+      "url": "https://u.gg/lol/items/hextech-rocketbelt"
+    }
+  ],
+  "body_html": "<div class=\"intro-box\">\n  <p class=\"intro-lead\">ケネンはこんな人におすすめ👇</p>\n  <ul class=\"intro-list\">\n    <li>トップで、遠くからチクチク削って有利を作りたい人</li>\n    <li>集団戦で、敵をまとめて止める大技を決めたい人</li>\n    <li>パッチ26.24で強化されたチャンピオンを試したい人</li>\n  </ul>\n  <p class=\"intro-conclusion\"><strong>結論:ケネンは「Qで削る → 刻印3つでスタン → Rで敵の中に飛び込む」の流れを覚えれば戦えるチャンピオンです。</strong></p>\n</div>\n\n<p class=\"lead\">ケネンは、公式ページでメイジ、難易度「中」とされているチャンピオンです。主にトップで使われ、手裏剣と雷で戦います。マナの代わりに「気」を使うので、マナ切れを気にせずスキルを回せます。パッチ26.24では、E「疾風迅雷」とR「雷撃の大嵐」が強化されました。この記事では、変更点と、ケネンで勝つための基本をまとめます。</p>\n\n<section class=\"sec\">\n  <h2>パッチ26.24で何が変わった?</h2>\n  <p>強化されたのはEとRの2つです。</p>\n  <div class=\"tbl-wrap\"><table class=\"change-table\">\n    <tr><th>項目</th><th>変更前</th><th>変更後</th></tr>\n    <tr><td><span class=\"tag buff\">強化</span>E 攻撃速度の増加時間</td><td>4秒</td><td>5秒</td></tr>\n    <tr><td><span class=\"tag buff\">強化</span>E 増加攻撃速度</td><td>50/60/70/80/90%</td><td>50/65/80/95/110%</td></tr>\n    <tr><td><span class=\"tag buff\">強化</span>R 命中ごとのダメージ</td><td>40/80/120</td><td>50/85/120</td></tr>\n    <tr><td><span class=\"tag buff\">強化</span>R 最大ダメージ</td><td>300/600/900</td><td>375/637.5/900</td></tr>\n  </table></div>\n<figure style=\"margin:1.8rem 0;\">\n  <svg viewBox=\"0 0 560 210\" width=\"100%\" role=\"img\" aria-label=\"ケネンのR雷撃の大嵐の最大ダメージの変更前と変更後を、ランク1から3まで比べた棒グラフ。ランク1は300から375、ランク2は600から637.5、ランク3は900のまま\" style=\"display:block;max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e6ea;border-radius:10px;\" font-family=\"inherit\"><text x=\"20\" y=\"30\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a2e\">R「雷撃の大嵐」最大ダメージ</text><rect x=\"350\" y=\"40\" width=\"14\" height=\"10\" fill=\"#c5cbd3\"/><text x=\"368\" y=\"50\" font-size=\"14\" fill=\"#6c757d\">変更前</text><rect x=\"430\" y=\"40\" width=\"14\" height=\"10\" fill=\"#2f9e6e\"/><text x=\"448\" y=\"50\" font-size=\"14\" fill=\"#2f9e6e\">26.24</text><text x=\"20\" y=\"78\" font-size=\"15\" fill=\"#1a1a2e\">ランク1</text><rect x=\"110\" y=\"62\" width=\"110\" height=\"16\" rx=\"3\" fill=\"#c5cbd3\"/><text x=\"226\" y=\"76\" font-size=\"14\" fill=\"#6c757d\">300</text><rect x=\"110\" y=\"81\" width=\"138\" height=\"16\" rx=\"3\" fill=\"#2f9e6e\"/><text x=\"254\" y=\"95\" font-size=\"14\" fill=\"#2f9e6e\" font-weight=\"bold\">375</text><text x=\"20\" y=\"126\" font-size=\"15\" fill=\"#1a1a2e\">ランク2</text><rect x=\"110\" y=\"110\" width=\"220\" height=\"16\" rx=\"3\" fill=\"#c5cbd3\"/><text x=\"336\" y=\"124\" font-size=\"14\" fill=\"#6c757d\">600</text><rect x=\"110\" y=\"129\" width=\"234\" height=\"16\" rx=\"3\" fill=\"#2f9e6e\"/><text x=\"350\" y=\"143\" font-size=\"14\" fill=\"#2f9e6e\" font-weight=\"bold\">637.5</text><text x=\"20\" y=\"174\" font-size=\"15\" fill=\"#1a1a2e\">ランク3</text><rect x=\"110\" y=\"158\" width=\"330\" height=\"16\" rx=\"3\" fill=\"#c5cbd3\"/><text x=\"446\" y=\"172\" font-size=\"14\" fill=\"#6c757d\">900</text><rect x=\"110\" y=\"177\" width=\"330\" height=\"16\" rx=\"3\" fill=\"#2f9e6e\"/><text x=\"446\" y=\"191\" font-size=\"14\" fill=\"#2f9e6e\" font-weight=\"bold\">900</text></svg>\n  <figcaption style=\"font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;\">図1:R「雷撃の大嵐」の最大ダメージの変化(公式パッチノート26.24をもとに作成。魔力反映分は含まない)</figcaption>\n</figure>\n  <ul class=\"dots\">\n    <li>👉 Rはランク1・2のダメージが上がりました。<strong>レベル6〜15の、Rを取ったばかりの時期が強くなった</strong>ということです</li>\n    <li>👉 Eのあとの攻撃速度が上がり、長く続くようになりました。通常攻撃でW「稲妻の奔流」の追加ダメージを出しやすくなります</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>強みと弱み</h2>\n  <h3>強み</h3>\n  <ul class=\"dots\">\n    <li>👉 Qの射程が長く、近接チャンピオンが多いトップでは一方的に削りやすい</li>\n    <li>👉 スキルを3回当てるとスタン。1人で敵を止められる</li>\n    <li>👉 Rは周りの敵全員に当たるので、集団戦で何人もまとめてスタンできる</li>\n  </ul>\n  <h3>弱み</h3>\n  <ul class=\"dots\">\n    <li>👉 体力が低く、近づかれて先に止められると負けやすい</li>\n    <li>👉 「気」は時間で回復するが量が少ない。スキルを空振りし続けると、肝心なときに使えない</li>\n    <li>👉 Rは自分の周りにしか当たらない。敵の中に入る勇気とタイミングが必要</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>スキル解説(ここだけ押さえればOK)</h2>\n  <h3>固有スキル:嵐の刻印</h3>\n  <p>スキルが当たった敵に刻印がつき、3つたまるとスタンします。ケネンのすべての動きは、この刻印を3つ重ねるためにあります。</p>\n  <ul class=\"dots\">\n    <li>👉 同じ敵を短い時間に何度もスタンさせると、2回目のスタンは短くなります。続けて狙うより、味方が攻撃できるタイミングで決めましょう</li>\n  </ul>\n  <h3>Q:雷遁手裏剣</h3>\n  <p>まっすぐ手裏剣を投げ、最初に当たった敵にダメージを与えます。レーンでの主な削り手段です。</p>\n  <ul class=\"dots\">\n    <li>👉 ミニオンに当たると止まるので、敵とのあいだにミニオンがいない角度から投げます</li>\n  </ul>\n  <h3>W:稲妻の奔流</h3>\n  <p>通常攻撃の数回に1回(5回目ごと)、追加ダメージと刻印がつきます。使うと、刻印のついた周りの敵に雷を落とします。</p>\n  <ul class=\"dots\">\n    <li>👉 Qを当てたあとにWを押せば、それだけで刻印が2つになります</li>\n  </ul>\n  <h3>E:疾風迅雷</h3>\n  <p>雷の姿になって速く走り、通り抜けた敵にダメージと刻印を与えます。使い終わったあと、攻撃速度が上がります(パッチ26.24で強化)。</p>\n  <ul class=\"dots\">\n    <li>👉 逃げるときにも、敵の中に飛び込むときにも使える大事なスキルです</li>\n  </ul>\n  <h3>R:雷撃の大嵐</h3>\n  <p>自分の周りに嵐を起こし、近くの敵チャンピオンに何度も雷を落とします。嵐のあいだは物理防御と魔法防御も上がります。</p>\n  <ul class=\"dots\">\n    <li>👉 RとWを合わせると、刻印がすぐにたまり、周りの敵をまとめてスタンできます</li>\n  </ul>\n  <h3>スキルの上げ方</h3>\n  <p>u.ggの集計(パッチ26.24時点、エメラルド以上、トップ)では、Qを最優先で上げ、次にW、最後にEを上げる形が一般的です。Rは取れるレベル(6・11・16)で上げます。</p>\n</section>\n\n<section class=\"sec\">\n  <h2>おすすめルーン・サモナースペル・ビルド</h2>\n  <p>u.ggのランク集計(エメラルド以上、パッチ26.24時点、2026年12月26日に確認)では、トップのケネンは勝率50.57%、ピック率2.5%、BAN率2.1%でした。レーン戦の勝率は56.49%と高く、<strong>レーンで有利を作りやすいチャンピオン</strong>だと分かります。</p>\n  <div class=\"build-grid\">\n    <div class=\"build-card\"><p class=\"bc-label\">キーストーン</p><p class=\"bc-value\">電撃</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サモナースペル</p><p class=\"bc-value\">フラッシュ + イグナイト</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">初期アイテム</p><p class=\"bc-value\">ドラン ブレード + 体力ポーション</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">最初のアイテム</p><p class=\"bc-value\">ヘクステック ロケットベルト</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">ブーツ</p><p class=\"bc-value\">ソーサラー シューズ</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">その後</p><p class=\"bc-value\">シャドウフレイム → ゾーニャの砂時計 → ラバドン デスキャップ</p></div>\n  </div>\n  <p>キーストーンとサモナースペルはu.gg、アイテムの順番はmetasrcのパッチ26.24のビルドから載せています。</p>\n  <h3>なぜこのアイテム?</h3>\n  <ul class=\"dots\">\n    <li>👉 <strong>ヘクステック ロケットベルト</strong>:使うと狙った方向へ突進できます。ケネンのRは周りにしか当たらないので、「ロケットベルトで飛び込む → R」で、届かなかった敵にも嵐を当てられます</li>\n    <li>👉 <strong>ゾーニャの砂時計</strong>:使うと2.5秒間、動けない代わりに攻撃を受けなくなります。Rで飛び込んだあとに集中攻撃されたら、これで耐えます</li>\n  </ul>\n  <div class=\"info-box\">ロケットベルトは体力も上がるので、もろいケネンには守りの面でも助かるアイテムです。</div>\n</section>\n\n<section class=\"sec\">\n  <h2>立ち回り</h2>\n  <h3>序盤(レベル1〜5)</h3>\n  <ul class=\"dots\">\n    <li>👉 Qを当ててから近づかずに下がる、をくり返して敵の体力を削ります</li>\n    <li>👉 「Q → W」で刻印2つ、そこに通常攻撃のWや、もう一度のQでスタン。スタンしたら電撃とイグナイトで倒しにいきます</li>\n    <li>👉 「気」が少ないときは無理をしない。空振りで「気」を使い切ると、逃げるためのEが使えません</li>\n  </ul>\n  <h3>中盤(レベル6〜)</h3>\n  <ul class=\"dots\">\n    <li>👉 パッチ26.24でRのランク1が強くなりました。レベル6になったら、Rを使ったキルを狙えます</li>\n    <li>👉 Rの範囲は自分の周りだけ。E・フラッシュ・ロケットベルトで近づいてから使います</li>\n  </ul>\n  <h3>集団戦</h3>\n  <ul class=\"dots\">\n    <li>👉 一番いいのは、敵が固まっているところへ横から入ってRを使うこと</li>\n    <li>👉 先に入りすぎると集中攻撃されます。味方のタンクが入った直後を狙いましょう</li>\n    <li>👉 Rのあとに危なくなったら、ゾーニャの砂時計で耐えるか、Eで逃げます</li>\n  </ul>\n  <div class=\"warn-box\">Rはクールダウンが120秒と長いスキルです。使ったあとの約2分は、無理に戦わないようにしましょう。</div>\n</section>\n\n<div class=\"summary-section\">\n  <p class=\"summary-title\">🎯 まとめ(ここだけ覚えればOK)</p>\n  <ul class=\"summary-list\">\n    <li>パッチ26.24で、Eのあとの攻撃速度と、Rのランク1・2のダメージが強化された</li>\n    <li>スキルを3回当てるとスタン。「Q → W」で刻印2つを覚える</li>\n    <li>ビルドは電撃+ロケットベルトが基本。ロケットベルトで飛び込んでRを当てる</li>\n    <li>Rのあとはゾーニャの砂時計で耐える</li>\n  </ul>\n  <p class=\"summary-note\">ケネンは、レーンで削って有利を作り、集団戦の大技で勝負を決めるチャンピオンです。まずはQを当てる練習から始めましょう。</p>\n</div>"
+}
