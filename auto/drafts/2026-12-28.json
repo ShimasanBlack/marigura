@@ -1,0 +1,50 @@
+{
+  "type": "champion",
+  "topic_key": "champ-akshan",
+  "filename": "lol-champ-akshan.html",
+  "title": "アクシャン解説【パッチ26.24でE強化・初心者向けミッドビルド】",
+  "title_html": "アクシャン解説<br><span class=\"hl\">パッチ26.24でE強化・初心者向けミッドビルド</span>",
+  "category": "チャンピオン解説",
+  "description": "パッチ26.24でE「ヒーロースイング」とR「当然の報い」が強化されたアクシャンを、ミッド向けに初心者にも分かるよう解説。変更点、強みと弱み、スキルの使い方、統計サイトで確認したルーン・ビルド、序盤から集団戦までの立ち回りをまとめました。",
+  "excerpt": "Eのダメージが上がったミッドのアクシャン。Qで削ってEで飛び込み、Rで仕留める基本をまとめました。",
+  "tags": [
+    "アクシャン",
+    "ミッド",
+    "26.24"
+  ],
+  "sources": [
+    {
+      "title": "リーグ・オブ・レジェンド パッチノート 26.24(公式)",
+      "url": "https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes/"
+    },
+    {
+      "title": "アクシャン チャンピオンページ(公式)",
+      "url": "https://www.leagueoflegends.com/ja-jp/champions/akshan/"
+    },
+    {
+      "title": "アクシャン ミッド 統計・ビルド(u.gg、パッチ26.24時点)",
+      "url": "https://u.gg/lol/champions/akshan/build/mid"
+    },
+    {
+      "title": "アクシャン 通常攻撃時効果ビルド(u.gg、パッチ26.24時点)",
+      "url": "https://u.gg/lol/ja_jp/champions/onhit/akshan/build"
+    },
+    {
+      "title": "アクシャン ビルド(lolalytics、全ランク・ミッド、サイト上の表記はパッチ16.24)",
+      "url": "https://lolalytics.com/ja/lol/akshan/build/?tier=all"
+    },
+    {
+      "title": "Akshan - League of Legends Wiki(スキルの仕組みの照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Akshan"
+    },
+    {
+      "title": "V26.24 - League of Legends Wiki(変更内容の照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/V26.24"
+    },
+    {
+      "title": "The Collector - League of Legends Wiki(効果の照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/The_Collector"
+    }
+  ],
+  "body_html": "<div class=\"intro-box\">\n  <p class=\"intro-lead\">アクシャンはこんな人におすすめ👇</p>\n  <ul class=\"intro-list\">\n    <li>ミッドで、通常攻撃を当てて戦うチャンピオンを使いたい人</li>\n    <li>壁を使って飛び回る、動きの多い戦い方が好きな人</li>\n    <li>パッチ26.24で強化されたチャンピオンを試したい人</li>\n  </ul>\n  <p class=\"intro-conclusion\"><strong>結論:アクシャンは「Qで削る → Eで飛び込む → 弱った敵をRで仕留める」の流れを覚えれば戦えるチャンピオンです。</strong></p>\n</div>\n\n<p class=\"lead\">アクシャンは、公式ページでマークスマン/アサシンとされているチャンピオンです。主にミッドで使われ、遠くから通常攻撃で戦いながら、ロープで壁を回って敵に飛び込めます。パッチ26.24では、E「ヒーロースイング」とR「当然の報い」が強化されました。この記事では、ミッドで使うアクシャンの基本をまとめます。</p>\n\n<section class=\"sec\">\n  <h2>パッチ26.24で何が変わった?</h2>\n  <div class=\"tbl-wrap\"><table class=\"change-table\">\n    <tr><th>項目</th><th>変更前</th><th>変更後</th></tr>\n    <tr><td><span class=\"tag buff\">強化</span>E ヒーロースイング 1発ごとの基本ダメージ</td><td>8/16/24/32/40</td><td>12/21/30/39/48</td></tr>\n    <tr><td><span class=\"tag buff\">強化</span>E ヒーロースイング 通常攻撃時・命中時効果</td><td>25%のダメージ</td><td>30%のダメージ</td></tr>\n    <tr><td><span class=\"tag new\">新規</span>R 当然の報い 弾丸</td><td>なし</td><td>通常攻撃時・攻撃時効果を30%のダメージで適用</td></tr>\n  </table></div>\n  <p>公式パッチノートでは、通常攻撃時効果のアイテムと相性が良いはずなのに、そのビルドがほとんど使われていなかったことが理由として挙げられています。</p>\n  <ul class=\"dots\">\n    <li>👉 初心者にいちばん関係あるのはEの基本ダメージです。<strong>どのランクでも1発あたり4〜8ダメージ上がり</strong>、Eは何発も撃つので合計の差は大きくなります</li>\n    <li>👉 Rの新しい効果は、通常攻撃時効果のアイテムを買ったときに効いてきます</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>強みと弱み</h2>\n  <h3>強み</h3>\n  <ul class=\"dots\">\n    <li>👉 Eで壁を回りながら撃てるので、飛び込みと逃げの両方に使える</li>\n    <li>👉 Rは遠くの敵を狙え、体力が減った敵ほど大きなダメージになる。逃げる敵を仕留めやすい</li>\n    <li>👉 味方を倒した敵を倒すと、その味方が生き返る(W「義賊の流儀」の効果)</li>\n  </ul>\n  <h3>弱み</h3>\n  <ul class=\"dots\">\n    <li>👉 体が硬くないので、捕まると倒されやすい</li>\n    <li>👉 Eは壁が近くにないと使いにくい。広い場所では動きが限られる</li>\n    <li>👉 Rは2.5秒ためてから撃つので、使うタイミングを考える必要がある</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>スキル解説(ここだけ押さえればOK)</h2>\n  <h3>固有スキル:ダーティーファイト</h3>\n  <p>通常攻撃のあとに、少し弱い2発目が自動で出ます。通常攻撃やスキルを3回当てると追加の魔法ダメージが入り、相手がチャンピオンならシールドも得られます。</p>\n  <ul class=\"dots\">\n    <li>👉 レーンでは「攻撃2回+Q」などで3回目を当ててから下がる、を繰り返すと削り合いに強くなります</li>\n  </ul>\n  <h3>Q:報復のブーメラン</h3>\n  <p>ブーメランを投げ、行きと帰りの2回ダメージを与えます。敵に当たるたびに飛ぶ距離が伸び、チャンピオンに当てると移動速度が上がります。</p>\n  <ul class=\"dots\">\n    <li>👉 ミニオンごと敵チャンピオンに当てられるので、レーンでの削りとミニオン処理の両方に使えます</li>\n  </ul>\n  <h3>W:義賊の流儀</h3>\n  <p>味方を倒した敵は「悪党」としてマークされます。アクシャンが悪党を倒すと、その敵に倒された味方が生き返り、追加ゴールドも得られます。使うとカモフラージュ状態になり、壁や茂みの近くでは効果が続きます。</p>\n  <h3>E:ヒーロースイング</h3>\n  <p>3段階のスキルです。①フックを撃って壁に引っ掛ける ②壁の周りを回りながら、近くの敵に弾を撃ち続ける ③好きな場所に飛び降りて最後の1発を撃つ。チャンピオンを倒すとクールダウンがリセットされます。</p>\n  <h3>R:当然の報い</h3>\n  <p>敵1人に狙いを定め、2.5秒かけて弾をためます(ランクごとに5/6/7発)。ためている間も移動とEは使えます。もう一度使うと、たまった弾をまとめて撃ちます。敵の減っている体力が多いほどダメージが上がります。</p>\n  <ul class=\"dots\">\n    <li>👉 Rは「最初に撃つ技」ではなく「逃げる敵を仕留める技」と考えると使いやすくなります</li>\n  </ul>\n  <h3>スキルの上げ方</h3>\n  <p>u.ggの集計(パッチ26.24時点、エメラルド以上、ミッド)では、レベル1でE、2・3でQ、4でWを取り、そのあとはQを最優先、次にE、最後にWを上げる形が一般的です。Rは6・11・16レベルで上げます。</p>\n</section>\n\n<section class=\"sec\">\n  <h2>おすすめルーン・サモナースペル・ビルド</h2>\n  <p>u.ggの集計(パッチ26.24時点、エメラルド以上、ミッド)では、アクシャンの勝率は49.95%、ピック率3.6%、BAN率4.3%(試合数99,198)、ティアはBです。</p>\n  <div class=\"build-grid\">\n    <div class=\"build-card\"><p class=\"bc-label\">キーストーン</p><p class=\"bc-value\">プレスアタック(精密)</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サブ系統</p><p class=\"bc-value\">魔道</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サモナースペル</p><p class=\"bc-value\">フラッシュ+イグナイト</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">スターター</p><p class=\"bc-value\">ドラン ブレード+体力ポーション</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">1つ目</p><p class=\"bc-value\">コレクター</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">靴</p><p class=\"bc-value\">バーサーカー ブーツ</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">2つ目</p><p class=\"bc-value\">インフィニティ エッジ</p></div>\n  </div>\n  <div class=\"info-box\">キーストーン・サブ系統・サモナースペルは u.gg、スターターとアイテムの順番は lolalytics(パッチ26.24、全ランク、ミッド)の集計です。lolalytics ではサモナースペルがフラッシュ+イグゾーストになっていました。下位のルーンとステータスシャードは、ゲーム内の推奨ルーンページを使えば大丈夫です。</div>\n  <h3>なぜコレクターから買うの?</h3>\n  <ul class=\"dots\">\n    <li>👉 コレクターは、ダメージを与えたあとの敵チャンピオンの体力が最大体力の5%未満になると、その場で倒せるアイテムです</li>\n    <li>👉 アクシャンのRは、敵の体力が減っているほど痛くなる技。<strong>Rで大きく削る → 残りわずかの体力をコレクターで倒す</strong>、という形で相性が良いです</li>\n    <li>👉 その後はインフィニティ エッジでクリティカルのダメージを伸ばします</li>\n  </ul>\n  <p>4つ目以降は、lolalyticsではドミニク リガード、ラピッド ファイアキャノン、イモータル シールドボウなどが候補に並んでいます。敵が硬いならドミニク リガード、すぐ倒されてしまうならイモータル シールドボウ、くらいの考え方で選べばOKです。</p>\n  <div class=\"warn-box\">パッチ26.24で強化された「通常攻撃時効果」のビルドも u.gg に載っていますが、パッチ26.24時点では試合数が174と少なく、まだ一般的ではありません。初心者はまず上のクリティカル型から試しましょう。</div>\n</section>\n\n<section class=\"sec\">\n  <h2>立ち回り</h2>\n  <h3>序盤(レベル1〜5)</h3>\n  <ul class=\"dots\">\n    <li>👉 固有スキルの3回目とQで相手を少しずつ削る</li>\n    <li>👉 Eは逃げ道にもなるので、壁の近くで戦うと安全です</li>\n    <li>👉 相手のジャングラーが見えないときは、前に出すぎない</li>\n  </ul>\n  <h3>中盤(レベル6〜、コレクター完成後)</h3>\n  <ul class=\"dots\">\n    <li>👉 Rが使えるようになったら、サイドレーンや味方のジャングルで弱った敵を狙う</li>\n    <li>👉 味方が倒されたら、倒した敵(悪党)を狙う価値があります。倒せれば味方が生き返ります</li>\n  </ul>\n  <h3>集団戦</h3>\n  <ul class=\"dots\">\n    <li>👉 最初に飛び込まない。味方のタンクが前に出てから、Eで横から入る</li>\n    <li>👉 体力が減って逃げ始めた敵にRを撃つ。ためている間に自分が狙われていないかも確認しましょう</li>\n  </ul>\n</section>\n\n<div class=\"summary-section\">\n  <p class=\"summary-title\">🎯 まとめ(ここだけ覚えればOK)</p>\n  <ul class=\"summary-list\">\n    <li>パッチ26.24でE「ヒーロースイング」の基本ダメージが全ランクで上がった</li>\n    <li>基本は「Qで削る → Eで飛び込む → Rで仕留める」</li>\n    <li>ビルドはプレスアタック、コレクター → バーサーカー ブーツ → インフィニティ エッジ(パッチ26.24時点の統計)</li>\n    <li>コレクターは「体力5%未満の敵を倒す」効果で、Rと相性が良い</li>\n    <li>集団戦では最初に飛び込まず、弱った敵を狙う</li>\n  </ul>\n  <p class=\"summary-note\">統計の数字はパッチが変わると変わります。最新の数字は各統計サイトで確認してください。</p>\n</div>\n"
+}
