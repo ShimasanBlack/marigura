@@ -311,6 +311,7 @@
     }
     .lane-card:hover { box-shadow: 0 4px 12px rgba(74,108,247,.12); transform: translateY(-2px); }
     .lane-icon { width: 56px; height: 56px; border-radius: 8px; display: block; }
+    .lane-mark { width: 1.6em; height: 1.6em; border-radius: .2em; vertical-align: -.45em; margin-right: .35em; }
     .lane-name { font-size: .82rem; font-weight: 700; color: var(--accent); }
     .lane-desc { font-size: .72rem; color: var(--muted); line-height: 1.4; }
 
@@ -913,6 +914,7 @@
   const ARTICLES = [
     {
       url:     'lol-champ-ivern.html',
+      lane:    'jg',
       cat:     'League of Legends',
       title:   'アイバーン解説【パッチ26.24でQ・W強化・初心者向けジャングル】',
       excerpt: 'モンスターを攻撃しない不思議なジャングラー、アイバーン。パッチ26.24の強化点と、味方を助けて勝つ基本をまとめました。',
@@ -920,6 +922,7 @@
     },
     {
       url:     'lol-champ-akshan.html',
+      lane:    'mid',
       cat:     'League of Legends',
       title:   'アクシャン解説【パッチ26.24でE強化・初心者向けミッドビルド】',
       excerpt: 'Eのダメージが上がったミッドのアクシャン。Qで削ってEで飛び込み、Rで仕留める基本をまとめました。',
@@ -927,6 +930,7 @@
     },
     {
       url:     'lol-champ-neeko.html',
+      lane:    'sup',
       cat:     'League of Legends',
       title:   'ニーコ解説【パッチ26.24でE強化・初心者向けサポートビルド】',
       excerpt: 'Eのスネアが長くなったサポートのニーコ。Eで止めてQ、Rで集団戦を決める基本をまとめました。',
@@ -934,6 +938,7 @@
     },
     {
       url:     'lol-champ-kennen.html',
+      lane:    'top',
       cat:     'League of Legends',
       title:   'ケネン解説【パッチ26.24でE・R強化・初心者向けビルド】',
       excerpt: 'EとRが強化されたトップのケネン。刻印3つでスタン、Rで集団戦を決める基本をまとめました。',
@@ -941,6 +946,7 @@
     },
     {
       url:     'lol-champ-ziggs.html',
+      lane:    'mid',
       cat:     'League of Legends',
       title:   'ジグス解説【パッチ26.24でW強化・初心者向けビルド】',
       excerpt: 'W強化と基本マナの調整を受けたジグス。遠くから削ってタワーを壊す、初心者向けの基本をまとめました。',
@@ -948,6 +954,7 @@
     },
     {
       url:     'lol-champ-varus.html',
+      lane:    'bot',
       cat:     'League of Legends',
       title:   'ヴァルス解説【ユン・タル→覇王のブラッドメイル型ビルド】',
       excerpt: 'ヴァルスの「ユン・タル ワイルドアロー → 覇王のブラッドメイル」ビルドを解説。なぜこの2つを、この順番で買うのかを初心者向けにまとめます。',
@@ -955,6 +962,7 @@
     },
     {
       url:     'lol-champ-vayne.html',
+      lane:    'bot',
       cat:     'League of Legends',
       title:   'ヴェイン解説【パッチ26.24でQ強化・初心者向けビルド】',
       excerpt: 'パッチ26.24でQが強化されたヴェイン。「Qで位置を変えながら殴る」「Eは壁があるときに使う」の基本と、ビルド・立ち回りを解説します。',
@@ -969,6 +977,7 @@
     },
     {
       url:     'lol-champ-nocturne.html',
+      lane:    'jg',
       cat:     'League of Legends',
       title:   'ノクターン解説【パッチ26.24強化・初心者向けビルド】',
       excerpt: 'パッチ26.24で強化されたノクターン。「Qで追う→Eで止める→Rで飛び込む」の基本と、初心者向けのビルド・立ち回りを解説します。',
@@ -1018,6 +1027,7 @@
     },
     {
       url:     'lol-sup.html',
+      lane:    'sup',
       cat:     'League of Legends',
       title:   'LoL SUP おすすめチャンピオン5選',
       excerpt: '初心者でも扱いやすいサポートチャンピオンを5体厳選。ノーチラス・レオナ・ブリッツクランク・ラックス・ナミをサモナースペル・ルーン・ビルドとあわせて解説します。',
@@ -1025,6 +1035,7 @@
     },
     {
       url:     'lol-bot.html',
+      lane:    'bot',
       cat:     'League of Legends',
       title:   'LoL BOT おすすめチャンピオン5選',
       excerpt: '初心者でも扱いやすいBOTレーンのチャンピオンを5体厳選。アッシュ・ミス・フォーチュン・ジンクス・ケイトリン・ジンをサモナースペル・ルーン・ビルドとあわせて解説します。',
@@ -1032,6 +1043,7 @@
     },
     {
       url:     'lol-mid.html',
+      lane:    'mid',
       cat:     'League of Legends',
       title:   'LoL MID おすすめチャンピオン5選',
       excerpt: '初心者でも扱いやすいMIDレーンのチャンピオンを5体厳選。アーリ・マルザハール・ヴェックス・ナフィーリ・ガリオをサモナースペル・ルーン・ビルドとあわせて解説します。',
@@ -1039,6 +1051,7 @@
     },
     {
       url:     'lol-jg.html',
+      lane:    'jg',
       cat:     'League of Legends',
       title:   'LoL JG おすすめチャンピオン5選',
       excerpt: '初心者でも扱いやすいジャングルチャンピオンを5体厳選。ボリベア・ノクターン・アムム・ブライアー・リリアをサモナースペル・ルーン・ビルドとあわせて解説します。',
@@ -1046,6 +1059,7 @@
     },
     {
       url:     'lol-top.html',
+      lane:    'top',
       cat:     'League of Legends',
       title:   'LoL TOP おすすめチャンピオン5選',
       excerpt: '初心者でも扱いやすいTOPレーンのチャンピオンを5体厳選。ガレン・マルファイト・ナサス・ダリウス・モルデカイザーをサモナースペル・ルーン・ビルドとあわせて解説します。',
@@ -1060,11 +1074,14 @@
     },
   ];
 
+  // lane（top / jg / mid / bot / sup）がある記事は、タイトルの前にレーンアイコンを出す
+  const laneIcon = a => a.lane ? `<img class="lane-mark" src="images/lane-${a.lane}.png" alt="">` : '';
+
   // よく読まれている記事（先頭5件）
   document.getElementById('popular-list').innerHTML = ARTICLES.slice(0, 5).map((a, i) => `
     <a class="popular-item" href="${a.url}">
       <span class="popular-num">${String(i + 1).padStart(2, '0')}</span>
-      <span class="popular-title">${a.title}</span>
+      <span class="popular-title">${laneIcon(a)}${a.title}</span>
     </a>
   `).join('');
 
@@ -1073,7 +1090,7 @@
     <a class="latest-item" href="${a.url}">
       <div class="latest-left">
         <span class="latest-cat">${a.cat}</span>
-        <span class="latest-title">${a.title}</span>
+        <span class="latest-title">${laneIcon(a)}${a.title}</span>
         <span class="latest-date">${a.date}</span>
       </div>
       <span class="latest-arrow">→</span>

@@ -32,6 +32,9 @@ JST = timezone(timedelta(hours=9))
 REQUIRED = ["type", "topic_key", "filename", "title", "category", "description",
             "excerpt", "tags", "sources", "body_html"]
 TYPES = {"patch", "champion", "news"}
+# tags のレーン名 → レーンアイコン(images/lane-*.png)
+LANE_BY_TAG = {"トップ": "top", "TOPレーン": "top", "ジャングル": "jg", "ミッド": "mid", "MIDレーン": "mid",
+               "ADC": "bot", "ボット": "bot", "BOTレーン": "bot", "サポート": "sup"}
 MIN_BODY_CHARS = 1500  # タグを除いた本文の最低文字数(約3分で読める量)
 MAX_BODY_CHARS = 3000  # タグを除いた本文の最大文字数(約5分で読める量。2026-12-23 先生の指定)
 FORBIDDEN = [r"<script", r"<iframe", r"onerror\s*=", r"onclick\s*=", r"javascript:",
@@ -114,12 +117,18 @@ def validate(d, history, update):
         fail("tags は1〜3個のリストにしてください")
 
 
+def lane_of(d):
+    return next((LANE_BY_TAG[t] for t in d["tags"] if t in LANE_BY_TAG), None)
+
+
 def build_page(d, date_dot, updated_dot):
     tpl = (AUTO / "template.html").read_text(encoding="utf-8")
     sources = "\n".join(
         f'    ・<a href="{escape(s["url"])}" target="_blank" rel="noopener">{escape(s.get("title") or s["url"])}</a><br>'
         for s in d["sources"])
+    lane = lane_of(d)
     repl = {
+        "{{LANE_ICON}}": f'<img class="lane-mark" src="images/lane-{lane}.png" alt="">' if lane else "",
         "{{TITLE}}": escape(d["title"]),
         "{{DESCRIPTION}}": escape(d["description"]),
         "{{FILENAME}}": d["filename"],
@@ -197,9 +206,11 @@ def main():
                  f"    {{ cat: 'lol', href: '{d['filename']}', title: '{js_str(d['title'])}', "
                  f"date: '{date_dot}', tags: [{tags}] }},")
 
+    lane = lane_of(d)
     insert_after("index.html", "const ARTICLES = [",
                  "    {\n"
                  f"      url:     '{d['filename']}',\n"
+                 + (f"      lane:    '{lane}',\n" if lane else "") +
                  "      cat:     'League of Legends',\n"
                  f"      title:   '{js_str(d['title'])}',\n"
                  f"      excerpt: '{js_str(d['excerpt'])}',\n"

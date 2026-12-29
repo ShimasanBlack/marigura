@@ -253,6 +253,7 @@
       font-weight: 700;
     }
 
+    .lane-mark { width: 1.6em; height: 1.6em; border-radius: .2em; vertical-align: -.45em; margin-right: .35em; }
     .article-title {
       font-family: 'Noto Sans JP', sans-serif;
       font-size: .95rem;
@@ -448,6 +449,16 @@
   const catLabels = { lol: 'League of Legends' };
   const catColors = { lol: 'lol' };
 
+  // レーンのタグが付いた記事は、タイトルの前にレーンアイコンを出す
+  const LANE_BY_TAG = {
+    'トップ': 'top', 'TOPレーン': 'top', 'ジャングル': 'jg', 'ミッド': 'mid', 'MIDレーン': 'mid',
+    'ADC': 'bot', 'ボット': 'bot', 'BOTレーン': 'bot', 'サポート': 'sup',
+  };
+  function laneIcon(a) {
+    const tag = a.tags.find(t => LANE_BY_TAG[t]);
+    return tag ? `<img class="lane-mark" src="images/lane-${LANE_BY_TAG[tag]}.png" alt="">` : '';
+  }
+
   function getFiltered() {
     return currentCat === 'all' ? articles : articles.filter(a => a.cat === currentCat);
   }
@@ -477,7 +488,7 @@
             <a class="article-item" href="${a.href}">
               <div class="article-left">
                 <span class="article-cat ${catColors[a.cat]}">${catLabels[a.cat]}</span>
-                <span class="article-title">${a.title}</span>
+                <span class="article-title">${laneIcon(a)}${a.title}</span>
                 <div class="article-meta">
                   <span class="article-date">${a.date}</span>
                   ${a.tags.map(t => `<span class="article-tag">${t}</span>`).join('')}
