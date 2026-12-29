@@ -789,12 +789,12 @@
     }
   </style>
   <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-10ZKN9D1L2"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMJYZL6Y3Z"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-10ZKN9D1L2');
+    gtag('config', 'G-KMJYZL6Y3Z');
   </script>
 </head>
 <body>
@@ -1060,8 +1060,17 @@
     },
   ];
 
-  // よく読まれている記事（先頭5件）
-  document.getElementById('popular-list').innerHTML = ARTICLES.slice(0, 5).map((a, i) => `
+  // ★ よく読まれている記事：アクセス解析の閲覧数が多い順に、記事のファイル名を書く
+  //    例: 'lol-start.html',
+  const POPULAR = [
+  ];
+
+  // よく読まれている記事（POPULAR の順に5件。足りない分は最新記事で埋める）
+  const popularArticles = [...new Set([
+    ...POPULAR.map(url => ARTICLES.find(a => a.url === url)).filter(Boolean),
+    ...ARTICLES,
+  ])].slice(0, 5);
+  document.getElementById('popular-list').innerHTML = popularArticles.map((a, i) => `
     <a class="popular-item" href="${a.url}">
       <span class="popular-num">${String(i + 1).padStart(2, '0')}</span>
       <span class="popular-title">${a.title}</span>
