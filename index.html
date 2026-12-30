@@ -790,12 +790,12 @@
     }
   </style>
   <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-10ZKN9D1L2"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMJYZL6Y3Z"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-10ZKN9D1L2');
+    gtag('config', 'G-KMJYZL6Y3Z');
   </script>
 </head>
 <body>
@@ -912,6 +912,14 @@
   //    配列の先頭が最新記事として自動表示されます。
   // ============================================================
   const ARTICLES = [
+    {
+      url:     'lol-champ-rumble.html',
+      lane:    'top',
+      cat:     'League of Legends',
+      title:   'ランブル解説【パッチ26.24でR強化・初心者向けトップビルド】',
+      excerpt: 'マナの代わりにヒートで戦うトップのメイジ、ランブル。パッチ26.24のR強化と、ヒート管理の基本をまとめました。',
+      date:    '2026.12.30',
+    },
     {
       url:     'lol-champ-ivern.html',
       lane:    'jg',
@@ -1077,8 +1085,23 @@
   // lane（top / jg / mid / bot / sup）がある記事は、タイトルの前にレーンアイコンを出す
   const laneIcon = a => a.lane ? `<img class="lane-mark" src="images/lane-${a.lane}.png" alt="">` : '';
 
-  // よく読まれている記事（先頭5件）
-  document.getElementById('popular-list').innerHTML = ARTICLES.slice(0, 5).map((a, i) => `
+  // ★ よく読まれている記事：アクセス解析の閲覧数が多い順に、記事のファイル名を書く
+  //    出典: GA4 ページ別の表示回数 2026-12-03〜12-30（過去28日間）
+  //    記事一覧（articles.html）とレーン攻略まとめ（lol-lane-*.html）は対象外
+  const POPULAR = [
+    'lol-mid.html',
+    'lol-top.html',
+    'lol-bot.html',
+    'lol-start.html',
+    'lol-beginner.html',
+  ];
+
+  // よく読まれている記事（POPULAR の順に5件。足りない分は最新記事で埋める）
+  const popularArticles = [...new Set([
+    ...POPULAR.map(url => ARTICLES.find(a => a.url === url)).filter(Boolean),
+    ...ARTICLES,
+  ])].slice(0, 5);
+  document.getElementById('popular-list').innerHTML = popularArticles.map((a, i) => `
     <a class="popular-item" href="${a.url}">
       <span class="popular-num">${String(i + 1).padStart(2, '0')}</span>
       <span class="popular-title">${laneIcon(a)}${a.title}</span>
