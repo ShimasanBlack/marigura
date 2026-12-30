@@ -1,0 +1,62 @@
+{
+  "type": "champion",
+  "topic_key": "champ-ryze",
+  "filename": "lol-champ-ryze.html",
+  "title": "ライズ解説【パッチ26.24でQ・E強化・初心者向けミッドビルド】",
+  "title_html": "ライズ解説<br><span class=\"hl\">パッチ26.24でQ・E強化・初心者向けミッドビルド</span>",
+  "category": "チャンピオン解説",
+  "description": "パッチ26.24でQ オーバーロードとE スペルフラックスの魔力反映率が上がったライズを、ミッド向けに初心者にも分かるよう解説。スキルをつなぐ順番、マナが多いほど強い理由、統計サイトで確認したルーン・ビルド、立ち回りをまとめました。",
+  "excerpt": "スキルを次々につないで戦うミッドのメイジ、ライズ。パッチ26.24のQ・E強化と、マナを生かすビルドの考え方をまとめました。",
+  "tags": [
+    "ライズ",
+    "ミッド",
+    "26.24"
+  ],
+  "sources": [
+    {
+      "title": "リーグ・オブ・レジェンド パッチノート 26.24(公式)",
+      "url": "https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes"
+    },
+    {
+      "title": "ライズ チャンピオンページ(公式)",
+      "url": "https://www.leagueoflegends.com/ja-jp/champions/ryze/"
+    },
+    {
+      "title": "ライズ ミッド 統計・ビルド(u.gg、パッチ26.24時点・エメラルド以上)",
+      "url": "https://u.gg/lol/champions/ryze/build/mid"
+    },
+    {
+      "title": "ライズ ルーンセット(u.gg、パッチ26.24・エメラルド以上)",
+      "url": "https://u.gg/lol/champions/ryze/rune-sets"
+    },
+    {
+      "title": "ライズ ミッド ビルド(metasrc、パッチ26.24・全ランク・全地域)",
+      "url": "https://www.metasrc.com/lol/champions/ryze/build"
+    },
+    {
+      "title": "ライズ ルーン(metasrc、パッチ26.24)",
+      "url": "https://www.metasrc.com/lol/champions/ryze/runes"
+    },
+    {
+      "title": "ライズ ビルド(metasrc 日本語版、アイテム・ルーン名の日本語表記の照合用)",
+      "url": "https://www.metasrc.com/ja/lol/jp/26.9/build/ryze"
+    },
+    {
+      "title": "Ryze - League of Legends Wiki(スキルの仕組みの照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Ryze"
+    },
+    {
+      "title": "Rod of Ages - League of Legends Wiki(効果の照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Rod_of_Ages"
+    },
+    {
+      "title": "Archangel's Staff - League of Legends Wiki(効果の照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Archangel's_Staff"
+    },
+    {
+      "title": "Actualizer - League of Legends Wiki(効果の照合用)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Actualizer"
+    }
+  ],
+  "body_html": "<div class=\"intro-box\">\n  <p class=\"intro-lead\">ライズはこんな人におすすめ👇</p>\n  <ul class=\"intro-list\">\n    <li>ミッドで、スキルを次々につないで戦うメイジを使いたい人</li>\n    <li>試合が長くなるほど強くなるチャンピオンが好きな人</li>\n    <li>パッチ26.24で強化されたチャンピオンを試したい人</li>\n  </ul>\n  <p class=\"intro-conclusion\"><strong>結論:ライズは「Eを当ててから、QとWをつなぐ」ことと「マナが増えるアイテムを買う」ことを覚えれば戦えるチャンピオンです。</strong></p>\n</div>\n\n<p class=\"lead\">ライズは、公式ページでメイジ、難易度「中」とされているチャンピオンです。metasrcの集計(パッチ26.24、全ランク)では、約77%の試合でミッドとして使われています。パッチ26.24では、Q オーバーロードとE スペルフラックスの魔力反映率が上がりました。この記事では、ミッドで使うライズの基本と、「マナが多いほど強い」という特徴を生かしたビルドをまとめます。</p>\n\n<section class=\"sec\">\n  <h2>パッチ26.24で何が変わった?</h2>\n  <div class=\"tbl-wrap\"><table class=\"change-table\">\n    <tr><th>項目</th><th>変更前</th><th>変更後</th></tr>\n    <tr><td><span class=\"tag buff\">強化</span>Q オーバーロード 魔力反映率</td><td>55%</td><td>60%</td></tr>\n    <tr><td><span class=\"tag buff\">強化</span>E スペルフラックス 魔力反映率</td><td>50%</td><td>60%</td></tr>\n  </table></div>\n  <ul class=\"dots\">\n    <li>QもEも、戦闘中に何度も使うスキルです。<strong>使う回数が多いぶん、強化の効果を感じやすい</strong>変更です</li>\n    <li>魔力を上げるほど恩恵が大きくなるので、試合の後半ほど強くなります</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>強みと弱み</h2>\n  <h3>強み</h3>\n  <ul class=\"dots\">\n    <li>QはWやEを使うたびにクールダウンがリセットされるので、短い間にたくさんスキルを撃てる</li>\n    <li>R ポータルワープで、味方と一緒に離れた場所へ移動できる</li>\n    <li>アイテムがそろう試合後半に強くなる</li>\n  </ul>\n  <h3>弱み</h3>\n  <ul class=\"dots\">\n    <li>スキルの順番を間違えると、ダメージも足止めも弱くなる</li>\n    <li>アイテムが少ない序盤は、強い相手に押されやすい</li>\n    <li>u.ggの集計では勝率は5割を少し下回る。強いから勝てるというより、慣れて勝つチャンピオンです</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>スキル解説(ここだけ押さえればOK)</h2>\n  <h3>固有スキル:古代の呪術</h3>\n  <p>スキルのダメージが、アイテムなどで増えた最大マナに応じて上がります。さらに、魔力が上がると最大マナも増えます。つまり<strong>ライズはマナが多いほど強い</strong>チャンピオンです。</p>\n  <h3>Q:オーバーロード</h3>\n  <p>まっすぐ弾を撃ち、最初に当たった敵にダメージを与えます。WかEを使うとクールダウンがリセットされ、「ルーン」がたまります。ルーンが2つたまった状態でQを撃つと、移動速度が上がります。</p>\n  <h3>W:ルーンプリズン</h3>\n  <p>対象の敵にダメージを与えてスロウをかけます。Eを当てた敵に使うと、スロウの代わりにその場から動けなくなります(スネア)。</p>\n  <h3>E:スペルフラックス</h3>\n  <p>敵にダメージを与え、その敵と周りの敵に印を付けます。印が付いた敵には、QとWの効果が強くなります。印の付いた敵にQを当てるとダメージが上がり、周りの印の付いた敵にも広がります。</p>\n  <h3>R:ポータルワープ</h3>\n  <p>2秒かけてポータルを開き、近くの味方ごと指定した場所へワープします。ワープ直後の短い間は動けません。また、Rのレベルが上がると、印の付いた敵へのQのダメージが上がります。</p>\n  <figure style=\"margin:1.8rem 0;\">\n    <svg viewBox=\"0 0 560 200\" width=\"100%\" role=\"img\" aria-label=\"基本の流れ。Eで印を付ける、Qを撃つ、Wで動きを止める、リセットされたQをもう一度撃つ\" style=\"display:block;max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e6ea;border-radius:10px;\" font-family=\"inherit\">\n      <text x=\"280\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a1a2e\">基本のスキルの順番</text>\n      <rect x=\"20\" y=\"60\" width=\"110\" height=\"60\" fill=\"#4a6cf7\" rx=\"8\"/>\n      <rect x=\"160\" y=\"60\" width=\"110\" height=\"60\" fill=\"#e9ecef\" rx=\"8\"/>\n      <rect x=\"300\" y=\"60\" width=\"110\" height=\"60\" fill=\"#4a6cf7\" rx=\"8\"/>\n      <rect x=\"440\" y=\"60\" width=\"100\" height=\"60\" fill=\"#e9ecef\" rx=\"8\"/>\n      <text x=\"75\" y=\"97\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#fff\">E</text>\n      <text x=\"215\" y=\"97\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a1a2e\">Q</text>\n      <text x=\"355\" y=\"97\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#fff\">W</text>\n      <text x=\"490\" y=\"97\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a1a2e\">Q</text>\n      <text x=\"145\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" fill=\"#6c757d\">→</text>\n      <text x=\"285\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" fill=\"#6c757d\">→</text>\n      <text x=\"425\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" fill=\"#6c757d\">→</text>\n      <text x=\"75\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1a1a2e\">印を付ける</text>\n      <text x=\"215\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1a1a2e\">ダメージ</text>\n      <text x=\"355\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1a1a2e\">足止め</text>\n      <text x=\"490\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1a1a2e\">もう一度</text>\n      <text x=\"280\" y=\"184\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6c757d\">WとEを使うたびにQのクールダウンが戻る</text>\n    </svg>\n    <figcaption style=\"font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;\">図1:基本のスキルの順番(公式チャンピオンページとスキルの説明をもとに作成)</figcaption>\n  </figure>\n  <div class=\"info-box\">初心者のコツ:まず「Eを当ててから、ほかのスキルを使う」だけを意識しましょう。Eの後のWは動きを止められるので、逃げる敵を捕まえやすくなります。</div>\n  <h3>スキルの上げ方</h3>\n  <p>u.ggとmetasrcの集計(パッチ26.24時点)では、Qを最優先、次にE、最後にWを上げる形が一般的です。Rは6・11・16レベルで上げます。</p>\n</section>\n\n<section class=\"sec\">\n  <h2>おすすめルーン・サモナースペル・ビルド</h2>\n  <p>u.ggの集計(パッチ26.24時点、エメラルド以上、ミッド)では、ライズの勝率は49.34%、ピック率2.8%、BAN率0.4%(試合数77,869)、ティアはCです。metasrc(パッチ26.24、全ランク、ミッド)では勝率49.93%、ティアはBでした。</p>\n  <div class=\"build-grid\">\n    <div class=\"build-card\"><p class=\"bc-label\">キーストーン</p><p class=\"bc-value\">嵐乗りの勇躍(魔道)</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サブ系統</p><p class=\"bc-value\">不滅</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サモナースペル</p><p class=\"bc-value\">フラッシュ+テレポート/ゴースト</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">スターター</p><p class=\"bc-value\">ドラン リング+体力ポーション×2</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">1つ目</p><p class=\"bc-value\">ロッド オブ エイジス</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">2〜3つ目</p><p class=\"bc-value\">アークエンジェル スタッフ → アクチュアライザー</p></div>\n  </div>\n  <div class=\"info-box\">キーストーン・サブ系統・スターター・2〜3つ目は metasrc(パッチ26.24、全ランク、ミッド)の集計です。u.gg(エメラルド以上)では、キーストーンに死神の残り火、サモナースペルにフラッシュ+ゴーストが表示されていて、サイトによって差があります。1つ目のロッド オブ エイジスと、魔道+不滅の組み合わせは両方のサイトで共通です。下位のルーンは、ゲーム内の推奨ルーンページを使えば大丈夫です。</div>\n  <h3>なぜマナが増えるアイテムなの?</h3>\n  <ul class=\"dots\">\n    <li>ロッド オブ エイジスは、魔力・体力・マナが付き、1分ごとに少しずつ強くなります(最大10回)。<strong>早く買うほど早く完成する</strong>ので、1つ目に買います</li>\n    <li>アークエンジェル スタッフは、スキルを当てるたびに最大マナが増え、増えたマナに応じて魔力も上がります</li>\n    <li>アクチュアライザーは、発動すると8秒間、スキルのマナコストが2倍になる代わりに、スキルのダメージが上がり、通常スキルのクールダウンが早く進みます。集団戦の始まりに使いましょう</li>\n    <li>どれもマナが多く付くので、固有スキル「古代の呪術」によってスキルのダメージがさらに上がります</li>\n  </ul>\n  <p>4つ目以降は、metasrcではラバドン デスキャップ、ゾーニャの砂時計、ヴォイド スタッフがよく買われています。敵の攻撃が痛いときはゾーニャの砂時計、敵が魔法防御を買っているときはヴォイド スタッフ、と選ぶと分かりやすいです。</p>\n</section>\n\n<section class=\"sec\">\n  <h2>立ち回り</h2>\n  <h3>序盤(レベル1〜5)</h3>\n  <ul class=\"dots\">\n    <li>Qでミニオンを倒しながら、敵が近づいてきたらE → Qで反撃する</li>\n    <li>アイテムが少ない時期なので、無理に倒しにいかず、ミニオンを取ることを優先しましょう</li>\n    <li>最初の帰還では、ロッド オブ エイジスの素材を買うのが目標です</li>\n  </ul>\n  <h3>中盤(レベル6〜)</h3>\n  <ul class=\"dots\">\n    <li>Rを使えば、味方を連れてドラゴンや別のレーンに素早く向かえます</li>\n    <li>Rは2秒かかり、ワープ直後は動けないので、敵がいる場所の真上には出ないようにしましょう</li>\n  </ul>\n  <h3>集団戦</h3>\n  <ul class=\"dots\">\n    <li>まずEを敵の集団に当てて、印を広げる</li>\n    <li>近づいてきた敵にはWで動きを止め、その後はQを撃ち続ける</li>\n    <li>WとEの射程は550で、遠くから撃てるスキルではありません。前に出すぎず、味方の後ろから戦いましょう</li>\n  </ul>\n</section>\n\n<div class=\"summary-section\">\n  <p class=\"summary-title\">🎯 まとめ(ここだけ覚えればOK)</p>\n  <ul class=\"summary-list\">\n    <li>パッチ26.24でQとEの魔力反映率が上がった</li>\n    <li>スキルは「Eで印を付けてから、QとWをつなぐ」が基本</li>\n    <li>マナが多いほど強いので、マナが付くアイテムを買う</li>\n    <li>ビルドはロッド オブ エイジス → アークエンジェル スタッフ → アクチュアライザー(パッチ26.24時点の統計)</li>\n    <li>序盤は無理をせず、アイテムがそろう後半に活躍しよう</li>\n  </ul>\n  <p class=\"summary-note\">統計の数字はパッチが変わると変わります。最新の数字は各統計サイトで確認してください。</p>\n</div>\n"
+}
