@@ -68,7 +68,7 @@ def figure(rel, ja_name, lazy=True):
             f'  <img src="{rel}" alt="{n}の公式スプラッシュアート" width="{SIZE[0]}" height="{SIZE[1]}"'
             f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}'
             f' style="display:block;width:100%;height:auto;border-radius:8px;">\n'
-            f'  <figcaption style="font-size:.75rem;color:#6c757d;text-align:center;margin-top:.4rem;">'
+            f'  <figcaption style="font-size:.75rem;color:#a3abba;text-align:center;margin-top:.4rem;">'
             f'画像：Riot Games（{n}）</figcaption>\n</figure>')
 
 

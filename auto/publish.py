@@ -26,6 +26,7 @@ from html import escape, unescape
 from pathlib import Path
 
 import splash
+import theme
 
 ROOT = Path(__file__).resolve().parent.parent
 AUTO = ROOT / "auto"
@@ -159,7 +160,7 @@ def build_page(d, date_dot, updated_dot):
         "{{DATE}}": date_dot,
         "{{UPDATED_JA}}": "{}年{}月{}日".format(*(int(x) for x in updated_dot.split("."))),
         "{{TITLE_HTML}}": d.get("title_html") or escape(d["title"]),
-        "{{BODY}}": d["body_html"],
+        "{{BODY}}": theme.recolor_body(d["body_html"]),
         "{{SOURCES}}": sources,
     }
     for k, v in repl.items():

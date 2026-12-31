@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0c10">
   <title>プライバシーポリシー・免責事項 — MariGura Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f8f9fa; --surface: #ffffff; --border: #e2e6ea;
-      --accent: #4a6cf7; --text: #1a1a2e; --muted: #6c757d; --max-w: 760px;
+      --bg: #0a0c10; --surface: #12161f; --border: #262c39;
+      --accent: #d6b45c; --text: #eef0f5; --muted: #a3abba; --max-w: 760px;
     }
     html { font-size: 16px; scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 400; min-height: 100vh; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); z-index: 100; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(10,12,16,.95); backdrop-filter: blur(12px); z-index: 100; }
     .logo { font-size: 1.1rem; font-weight: 700; text-decoration: none; color: var(--accent); }
     .logo span { color: var(--text); }
     nav a { font-size: .85rem; color: var(--muted); text-decoration: none; transition: color .2s; }
@@ -33,7 +34,7 @@
     .section ul li { font-size: .9rem; line-height: 1.9; color: var(--text); padding-left: 1rem; position: relative; }
     .section ul li::before { content: '・'; position: absolute; left: 0; color: var(--accent); }
 
-    .info-box { background: #f8f9ff; border: 1px solid #dde3ff; border-radius: 8px; padding: 1.2rem 1.4rem; margin-bottom: 1rem; }
+    .info-box { background: #171b26; border: 1px solid #343b4b; border-radius: 8px; padding: 1.2rem 1.4rem; margin-bottom: 1rem; }
     .info-box p { font-size: .88rem; line-height: 1.9; color: var(--text); margin: 0; }
     .info-box a { color: var(--accent); }
 
@@ -50,6 +51,15 @@
       header { padding: 1rem 1.2rem; }
       .wrap { padding: 2rem 1.2rem 5rem; }
       footer { flex-direction: column; gap: .5rem; text-align: center; }
+    }
+    a { color: var(--accent); }
+    /* 上のメニューを折り返さない */
+    .logo, nav a, .search-btn { white-space: nowrap; }
+    @media (max-width: 480px) {
+      header { gap: 1rem; }
+      header nav a[href="index.html"] { display: none; }
+      .search-btn { padding: .45rem .7rem; }
+      footer { flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; text-align: center; }
     }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMJYZL6Y3Z"></script>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0c10">
   <title>記事一覧 — MariGura Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -10,15 +11,15 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:      #f8f9fa;
-      --surface: #ffffff;
-      --border:  #e2e6ea;
-      --accent:  #4a6cf7;
-      --accent2: #7c3aed;
-      --text:    #1a1a2e;
-      --muted:   #6c757d;
-      --gold:    #4a6cf7;
-      --blue:    #4a6cf7;
+      --bg:      #0a0c10;
+      --surface: #12161f;
+      --border:  #262c39;
+      --accent:  #d6b45c;
+      --accent2: #e8cb7c;
+      --text:    #eef0f5;
+      --muted:   #a3abba;
+      --gold:    #d6b45c;
+      --blue:    #d6b45c;
       --max-w:   760px;
     }
 
@@ -42,7 +43,7 @@
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(255,255,255,.95);
+      background: rgba(10,12,16,.95);
       backdrop-filter: blur(12px);
       z-index: 100;
       animation: fadeDown .5s ease both;
@@ -101,7 +102,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.5);
+      background: rgba(0,0,0,.75);
       z-index: 200;
       align-items: flex-start;
       justify-content: center;
@@ -109,7 +110,7 @@
     }
     .search-overlay.open { display: flex; }
     .search-box {
-      background: #ffffff;
+      background: #12161f;
       border: 1px solid var(--border);
       border-radius: 8px;
       width: 100%;
@@ -241,7 +242,7 @@
       color: inherit;
       transition: box-shadow .2s, transform .2s;
     }
-    .article-item:hover { box-shadow: 0 4px 16px rgba(74,108,247,.1); transform: translateY(-2px); }
+    .article-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.5); transform: translateY(-2px); }
     .article-item:hover .article-arrow { color: var(--accent); transform: translateX(4px); }
 
     .article-left { display: flex; flex-direction: column; gap: .4rem; }
@@ -308,7 +309,7 @@
       transition: color .2s, border-color .2s;
     }
     .page-btn:hover { color: var(--accent); border-color: var(--accent); }
-    .page-btn.active { color: var(--accent); border-color: var(--accent); background: rgba(74,108,247,.06); font-weight: 700; }
+    .page-btn.active { color: var(--accent); border-color: var(--accent); background: rgba(214,180,92,.06); font-weight: 700; }
     .page-btn:disabled { opacity: .3; cursor: default; }
 
     /* ── FOOTER ── */
@@ -353,6 +354,15 @@
       .cat-tabs { padding: 0 1.2rem; }
       .articles-wrap { padding: 1.2rem 1.2rem 3rem; }
       footer { padding: 1.5rem; flex-direction: column; gap: .5rem; text-align: center; }
+    }
+    a { color: var(--accent); }
+    /* 上のメニューを折り返さない */
+    .logo, nav a, .search-btn { white-space: nowrap; }
+    @media (max-width: 480px) {
+      header { gap: 1rem; }
+      header nav a[href="index.html"] { display: none; }
+      .search-btn { padding: .45rem .7rem; }
+      footer { flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; text-align: center; }
     }
   </style>
   <!-- Google Analytics -->
@@ -414,7 +424,7 @@
   <span class="footer-copy">© 2026 MariGura Hub — ゲーム攻略・レビュー</span>
   <a href="privacy.html" style="color:var(--muted);font-size:.75rem;text-decoration:none;margin-left:1rem;">プライバシーポリシー・免責事項</a>
 </footer>
-<div style="font-size:.72rem;line-height:1.7;color:#6c757d;text-align:center;padding:0 1.5rem 1.5rem;opacity:.8;">MariGura Hub was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.<br>MariGura Hubは、Riot Gamesの「Legal Jibber Jabber」ポリシーに基づき、Riot Gamesが所有する素材を使って作られています。Riot Gamesは本サイトを支持・後援していません。League of Legends © Riot Games, Inc.</div>
+<div style="font-size:.72rem;line-height:1.7;color:#a3abba;text-align:center;padding:0 1.5rem 1.5rem;opacity:.8;">MariGura Hub was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.<br>MariGura Hubは、Riot Gamesの「Legal Jibber Jabber」ポリシーに基づき、Riot Gamesが所有する素材を使って作られています。Riot Gamesは本サイトを支持・後援していません。League of Legends © Riot Games, Inc.</div>
 
 <script>
   const PER_PAGE = 10;

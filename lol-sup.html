@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0c10">
   <title>LoL SUP（サポート）おすすめチャンピオン5選【初心者向け】 — MariGura Hub</title>
   <meta name="description" content="LoLのサポート（SUP）で初心者におすすめのチャンピオン5選。ノーチラス・レオナ・ブリッツクランク・ラックス・ナミの特徴と、ビルド・ルーン・サモナースペル、BAN推奨をまとめました。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,22 +11,22 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg:      #f8f9fa;
-      --surface: #ffffff;
-      --border:  #e2e6ea;
-      --accent:  #4a6cf7;
-      --accent2: #7c3aed;
-      --text:    #1a1a2e;
-      --muted:   #6c757d;
-      --gold:    #4a6cf7;
-      --gold2:   #7c3aed;
-      --blue:    #4a6cf7;
-      --red:     #e05555;
+      --bg:      #0a0c10;
+      --surface: #12161f;
+      --border:  #262c39;
+      --accent:  #d6b45c;
+      --accent2: #e8cb7c;
+      --text:    #eef0f5;
+      --muted:   #a3abba;
+      --gold:    #d6b45c;
+      --gold2:   #e8cb7c;
+      --blue:    #d6b45c;
+      --red: #b94444; --red-text: #ff8a8a;
       --max-w:   760px;
     }
     html { font-size: 16px; scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 400; min-height: 100vh; overflow-x: hidden; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); z-index: 100; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(10,12,16,.95); backdrop-filter: blur(12px); z-index: 100; }
     .logo { font-family: 'Noto Sans JP', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: .02em; text-decoration: none; color: var(--accent); }
     .logo span { color: var(--text); }
     nav { display: flex; gap: 2rem; }
@@ -58,8 +59,8 @@
     .article-body h2::before { content: ''; display: block; width: 4px; height: 1.2em; background: var(--accent); flex-shrink: 0; border-radius: 2px; }
     .champ-list { display: flex; flex-direction: column; gap: 1.2rem; margin: 1.5rem 0; }
     .champ-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.6rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.4rem; align-items: start; transition: box-shadow .2s, transform .2s; }
-    .champ-card:hover { box-shadow: 0 4px 16px rgba(74,108,247,.1); transform: translateY(-2px); }
-    .champ-num { font-family: 'Noto Sans JP', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--border); line-height: 1; padding-top: .2rem; }
+    .champ-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.5); transform: translateY(-2px); }
+    .champ-num { font-family: 'Noto Sans JP', sans-serif; font-size: 1.4rem; font-weight: 700; color: #7b859a; line-height: 1; padding-top: .2rem; }
     .champ-card:nth-child(1) .champ-num { color: var(--accent); }
     .champ-card:nth-child(2) .champ-num, .champ-card:nth-child(3) .champ-num { color: #a0a0b0; }
     .champ-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; border: 1px solid var(--border); border-radius: 6px; margin-bottom: .6rem; display: block; }
@@ -69,9 +70,9 @@
     .champ-tags { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
     .tag { font-family: 'Noto Sans JP', sans-serif; font-size: .72rem; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: .1rem .5rem; }
     .champ-counter { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--border); }
-    .champ-counter-label { font-family: 'Noto Sans JP', sans-serif; font-size: .72rem; color: var(--red); margin-bottom: .4rem; font-weight: 700; }
+    .champ-counter-label { font-family: 'Noto Sans JP', sans-serif; font-size: .72rem; color: var(--red-text); margin-bottom: .4rem; font-weight: 700; }
     .champ-counter-list { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .counter-tag { font-family: 'Noto Sans JP', sans-serif; font-size: .72rem; color: var(--red); border: 1px solid rgba(224,85,85,.4); border-radius: 4px; padding: .15rem .6rem; background: rgba(224,85,85,.06); }
+    .counter-tag { font-family: 'Noto Sans JP', sans-serif; font-size: .72rem; color: var(--red-text); border: 1px solid rgba(224,85,85,.4); border-radius: 4px; padding: .15rem .6rem; background: rgba(224,85,85,.06); }
     .champ-build { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: .6rem; }
     .champ-build-row { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
     .champ-build-label { font-family: 'Noto Sans JP', sans-serif; font-size: .72rem; color: var(--accent); font-weight: 700; white-space: nowrap; min-width: 90px; }
@@ -80,7 +81,7 @@
     .item-icons { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-bottom: .2rem; }
     .item-icon { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 4px; object-fit: cover; }
     .item-arrow { font-size: .7rem; color: var(--muted); }
-    .tbd-notice { background: rgba(74,108,247,.05); border: 1px dashed var(--accent); border-radius: 8px; padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1rem; color: var(--accent); font-family: 'Noto Sans JP', sans-serif; font-size: .85rem; }
+    .tbd-notice { background: rgba(214,180,92,.05); border: 1px dashed var(--accent); border-radius: 8px; padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1rem; color: var(--accent); font-family: 'Noto Sans JP', sans-serif; font-size: .85rem; }
     .tbd-icon { font-size: 1.4rem; flex-shrink: 0; opacity: .6; }
     .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem 1.8rem; margin: 1.5rem 0; }
     .info-box-title { font-family: 'Noto Sans JP', sans-serif; font-size: .82rem; color: var(--accent); margin-bottom: 1rem; font-weight: 700; }
@@ -98,14 +99,14 @@
     .next-action {
       margin: 2.5rem 0 1rem;
       padding: 1.4rem 1.6rem;
-      background: #f8f9ff;
-      border: 1px solid #dde3ff;
+      background: #171b26;
+      border: 1px solid #343b4b;
       border-radius: 8px;
     }
     .next-action-title {
       font-size: .78rem;
       font-weight: 700;
-      color: #4a6cf7;
+      color: #d6b45c;
       letter-spacing: .08em;
       margin-bottom: 1rem;
     }
@@ -120,15 +121,15 @@
       gap: .6rem;
       font-size: .88rem;
       font-weight: 700;
-      color: #1a1a2e;
+      color: #eef0f5;
       text-decoration: none;
       padding: .5rem .8rem;
       border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid #e2e6ea;
+      background: #12161f;
+      border: 1px solid #262c39;
       transition: border-color .2s, color .2s;
     }
-    .next-action-link:hover { border-color: #4a6cf7; color: #4a6cf7; }
+    .next-action-link:hover { border-color: #d6b45c; color: #d6b45c; }
     .next-action-link .icon { font-size: .9rem; }
 
     .share-section { margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--border); }
@@ -136,9 +137,9 @@
     .share-buttons { display: flex; gap: .8rem; flex-wrap: wrap; }
     .share-btn { display: inline-flex; align-items: center; gap: .5rem; font-family: 'Noto Sans JP', sans-serif; font-size: .82rem; font-weight: 700; padding: .5rem 1.2rem; text-decoration: none; transition: opacity .2s; color: #fff; border: none; cursor: pointer; border-radius: 6px; }
     .share-btn:hover { opacity: .8; }
-    .share-btn.x    { background: #000; }
+    .share-btn.x    { background: #000; border: 1px solid #4a5264; }
     .share-btn.line { background: #06c755; }
-    .share-btn.copy { background: var(--accent); color: #fff; }
+    .share-btn.copy { background: var(--accent); color: #14100a; }
     .references { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
     .references-title { font-family: 'Noto Sans JP', sans-serif; font-size: .78rem; color: var(--muted); margin-bottom: 1rem; font-weight: 700; }
     .references ol { padding-left: 1.2rem; }
@@ -174,6 +175,15 @@
       .summary-box { padding: 1.2rem 1.2rem; }
       .learn-box { padding: 1.2rem 1.2rem; }
       .term-with-img { grid-template-columns: 1fr; }
+    }
+    a { color: var(--accent); }
+    /* 上のメニューを折り返さない */
+    .logo, nav a, .search-btn { white-space: nowrap; }
+    @media (max-width: 480px) {
+      header { gap: 1rem; }
+      header nav a[href="index.html"] { display: none; }
+      .search-btn { padding: .45rem .7rem; }
+      footer { flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; text-align: center; }
     }
   </style>
   <!-- Google Analytics -->

@@ -113,11 +113,11 @@
 
 ```html
 <figure style="margin:1.8rem 0;">
-  <svg viewBox="0 0 560 240" width="100%" role="img" aria-label="図の内容の説明" style="display:block;max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e6ea;border-radius:10px;" font-family="inherit">…</svg>
-  <figcaption style="font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;">図1:…(公式の○○をもとに作成)</figcaption>
+  <svg viewBox="0 0 560 240" width="100%" role="img" aria-label="図の内容の説明" style="display:block;max-width:560px;margin:0 auto;background:#12161f;border:1px solid #262c39;border-radius:10px;" font-family="inherit">…</svg>
+  <figcaption style="font-size:.8rem;color:#a3abba;text-align:center;margin-top:.5rem;">図1:…(公式の○○をもとに作成)</figcaption>
 </figure>
 ```
-色はサイトに合わせる(青 #4a6cf7、強化 #2f9e6e、弱体化 #e05555、文字 #1a1a2e、薄い文字 #6c757d)。スマホでも読めるよう、文字は14px以上(viewBox 幅560基準)。
+色はサイト(黒と金)に合わせる(背景 #12161f、金 #d6b45c、強化の棒 #2f9e6e・文字 #5cc99a、弱体化の棒 #e05555・文字 #ff8a8a、変更前の棒 #5b6475、文字 #eef0f5、薄い文字 #a3abba、金の上の文字 #14100a)。白い背景や黒い文字は使わない。スマホでも読めるよう、文字は14px以上(viewBox 幅560基準)。
 
 **② 公式の画像**(Riotの「Legal Jibber Jabber」ポリシーの範囲で使う。2026-12-22 先生了承):
 - 使ってよいのは、公式記事・パッチノートの説明用の画像(スキンの見本、ゲーム画面、説明図など)。**ロゴ・商標が入った画像は使わない**(必ず画像を開いて確認する)。
@@ -130,7 +130,7 @@
 ```html
 <figure style="margin:1.8rem 0;">
   <img src="images/20261222-ranked-rush-champselect.png" alt="チャンピオン選択画面で敵のロールが表示されている様子" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;">
-  <figcaption style="font-size:.8rem;color:#6c757d;text-align:center;margin-top:.5rem;">画像:Riot Games(/dev:ランクラッシュ)</figcaption>
+  <figcaption style="font-size:.8rem;color:#a3abba;text-align:center;margin-top:.5rem;">画像:Riot Games(/dev:ランクラッシュ)</figcaption>
 </figure>
 ```
 
