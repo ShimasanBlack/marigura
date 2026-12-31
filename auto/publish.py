@@ -8,7 +8,7 @@ LoL自動記事の公開スクリプト(MariGura Hub)
 
 やること:
   1. 下書きJSONの中身をチェック(必須項目・文字数・出典・危険なタグ・重複)
-  2. auto/template.html から記事HTMLを生成
+  2. auto/template.html から記事HTMLを生成(チャンピオン解説はタイトルの下に公式スプラッシュアートを入れる)
   3. articles.html / index.html の記事一覧の先頭に追加
   4. sitemap.xml に追加
   5. auto/history.json に記録(ネタかぶり防止用)
@@ -24,6 +24,8 @@ import sys
 from datetime import datetime, timezone, timedelta
 from html import escape, unescape
 from pathlib import Path
+
+import splash
 
 ROOT = Path(__file__).resolve().parent.parent
 AUTO = ROOT / "auto"
@@ -90,6 +92,12 @@ def validate(d, history, update):
     else:
         if not (ROOT / d["filename"]).exists():
             fail(f"--update の対象記事がありません: {d['filename']}")
+    if d["type"] == "champion":
+        sp = d.get("splash")
+        if not isinstance(sp, dict) or not sp.get("id") or not sp.get("name"):
+            fail('チャンピオン解説には splash が必要です(例: "splash": {"id": "Ryze", "name": "ライズ"})')
+        if sp["name"] not in d["title"]:
+            fail(f"splash の name がタイトルにありません: {sp['name']}")
     if not (50 <= len(d["description"]) <= 160):
         fail(f"description は50〜160文字にしてください(現在 {len(d['description'])} 文字)")
     n = text_len(d["body_html"])
@@ -121,6 +129,20 @@ def lane_of(d):
     return next((LANE_BY_TAG[t] for t in d["tags"] if t in LANE_BY_TAG), None)
 
 
+def splash_html(d):
+    """チャンピオン解説のタイトル下に入れる絵。通信できないときは絵なしで続ける"""
+    if d["type"] != "champion":
+        return ""
+    sp = d["splash"]
+    try:
+        return "\n" + splash.figure(splash.ensure(sp["id"], sp["name"]), sp["name"], lazy=False) + "\n"
+    except splash.SplashError as e:
+        fail(str(e))
+    except OSError as e:
+        print(f"⚠️ スプラッシュアートを取得できなかったので、絵なしで作りました。先生に報告してください: {e}")
+        return ""
+
+
 def build_page(d, date_dot, updated_dot):
     tpl = (AUTO / "template.html").read_text(encoding="utf-8")
     sources = "\n".join(
@@ -129,6 +151,7 @@ def build_page(d, date_dot, updated_dot):
     lane = lane_of(d)
     repl = {
         "{{LANE_ICON}}": f'<img class="lane-mark" src="images/lane-{lane}.png" alt="">' if lane else "",
+        "{{SPLASH}}": splash_html(d),
         "{{TITLE}}": escape(d["title"]),
         "{{DESCRIPTION}}": escape(d["description"]),
         "{{FILENAME}}": d["filename"],
