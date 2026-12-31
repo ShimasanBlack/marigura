@@ -174,6 +174,13 @@
       .term-with-img { grid-template-columns: 1fr; }
     }
     a { color: var(--accent); }
+    .nav-icons { display: flex; align-items: center; gap: 1rem; }
+    .nav-icon { color: var(--muted); text-decoration: none; transition: color .2s; display: flex; align-items: center; }
+    .nav-icon:hover { color: var(--accent); }
+    .nav-icon svg { width: 18px; height: 18px; fill: currentColor; }
+    .search-btn { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: .45rem 1rem; cursor: pointer; transition: color .2s, border-color .2s; }
+    .search-btn svg { width: 16px; height: 16px; }
+    .search-btn:hover { color: var(--accent); border-color: var(--accent); }
     /* 上のメニューを折り返さない */
     .logo, nav a, .search-btn { white-space: nowrap; }
     @media (max-width: 480px) {
@@ -182,6 +189,7 @@
       .search-btn { padding: .45rem .7rem; }
       footer { flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; text-align: center; }
     }
+    @media (max-width: 360px) { .nav-icon { display: none; } }
   </style>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMJYZL6Y3Z"></script>
@@ -198,8 +206,17 @@
   <a class="logo" href="index.html">MariGura <span>Hub</span></a>
   <nav>
     <a href="index.html">TOP</a>
-    <a href="#">おすすめランキング</a>
+    <a href="articles.html">記事一覧</a>
   </nav>
+  <div class="nav-icons">
+    <button class="search-btn" type="button">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      検索
+    </button>
+    <a class="nav-icon" href="https://www.youtube.com/channel/UCNIQTigIQXtUQtB3td0AIrg" target="_blank" rel="noopener" title="YouTube">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+  </div>
 </header>
 
 <article class="article-wrap">
@@ -391,5 +408,6 @@
   <a href="privacy.html" style="color:var(--muted);font-size:.75rem;text-decoration:none;margin-left:1rem;">プライバシーポリシー・免責事項</a>
 </footer>
 
+<script src="search.js" defer></script>
 </body>
 </html>
