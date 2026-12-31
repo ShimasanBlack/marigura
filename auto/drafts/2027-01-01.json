@@ -1,0 +1,50 @@
+{
+  "type": "champion",
+  "topic_key": "champ-garen",
+  "filename": "lol-champ-garen.html",
+  "title": "ガレン解説【初心者向けトップ・ストライドブレイカー型ビルド】",
+  "title_html": "ガレン解説<br><span class=\"hl\">初心者向けトップ・ストライドブレイカー型ビルド</span>",
+  "category": "チャンピオン解説",
+  "description": "操作がシンプルで初心者におすすめのトップ、ガレンを解説。スキルの使い方、Q→E→Rの基本の流れ、攻撃速度でEの回転が増える理由、統計サイトで確認したパッチ26.24時点のルーン・ビルド、立ち回りをまとめました。",
+  "excerpt": "スキルにコストがなく、初心者でも扱いやすいトップのガレン。基本の流れと、攻撃速度でEを強くするビルドの考え方をまとめました。",
+  "tags": [
+    "ガレン",
+    "トップ",
+    "初心者"
+  ],
+  "splash": {
+    "id": "Garen",
+    "name": "ガレン"
+  },
+  "sources": [
+    {
+      "title": "ガレン トップ 統計・ビルド(u.gg、パッチ26.24時点・エメラルド以上)",
+      "url": "https://u.gg/lol/champions/garen/build/top"
+    },
+    {
+      "title": "ガレン ビルド(metabot.gg、パッチ26.24・エメラルド以上・トップ)",
+      "url": "https://metabot.gg/en/league/champion/Garen/build"
+    },
+    {
+      "title": "リーグ・オブ・レジェンド パッチノート 26.24(公式。ガレンに変更がないことの確認)",
+      "url": "https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes/"
+    },
+    {
+      "title": "ガレンのスキル名・説明の日本語データ(Riot Games Data Dragon 16.24.1)",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/champion/Garen.json"
+    },
+    {
+      "title": "アイテムの日本語データ(Riot Games Data Dragon 16.24.1)",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/item.json"
+    },
+    {
+      "title": "ルーンの日本語データ(Riot Games Data Dragon 16.24.1)",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/runesReforged.json"
+    },
+    {
+      "title": "Garen - League of Legends Wiki(Eの回転数・クリティカルの仕組みの照合用)",
+      "url": "https://leagueoflegends.fandom.com/wiki/Garen/LoL"
+    }
+  ],
+  "body_html": "<div class=\"intro-box\">\n  <p class=\"intro-lead\">ガレンはこんな人におすすめ👇</p>\n  <ul class=\"intro-list\">\n    <li>LoLを始めたばかりで、トップで使いやすいチャンピオンを探している人</li>\n    <li>マナの管理や難しい操作より、「近づいて斬る」分かりやすい戦い方が好きな人</li>\n    <li>打たれ強く、最後にとどめを刺せるチャンピオンを使いたい人</li>\n  </ul>\n  <p class=\"intro-conclusion\"><strong>結論:ガレンは「Qで近づく → Eで回る → 弱った敵にR」の3つを覚えれば戦えます。ビルドは攻撃速度を上げてEの回転を増やすのが基本です。</strong></p>\n</div>\n\n<p class=\"lead\">ガレンは、ファイターとタンクの両方の性質を持つ近接チャンピオンです。スキルにマナなどのコストがなく、操作もシンプルなので、初心者の練習にぴったりです。u.ggの集計(パッチ26.24、エメラルド以上、トップ)では、勝率50.58%、ピック率7.5%、ティアS+と、上手な人の試合でもよく使われています。なお、パッチ26.24ではガレン自身に変更はありません。</p>\n\n<section class=\"sec\">\n  <h2>強みと弱み</h2>\n  <h3>強み</h3>\n  <ul class=\"dots\">\n    <li>スキルにコストがないので、マナ切れを気にせず何度でも使える</li>\n    <li>しばらくダメージを受けないと体力が回復する(固有スキル)ので、レーンに長くいられる</li>\n    <li>Wでダメージを減らせるので、正面からの殴り合いに強い</li>\n    <li>Rは確定ダメージで、相手の防御に関係なくとどめを刺せる</li>\n  </ul>\n  <h3>弱み</h3>\n  <ul class=\"dots\">\n    <li>ジャンプ(ダッシュ)するスキルがないので、遠くから攻撃してくる敵に近づきにくい</li>\n    <li>スロウやスタンで足を止められると、何もできないまま倒されやすい</li>\n    <li>u.ggの集計では、ケイル、カミール、ヴェイン、クイン、ダリウスなどが苦手な相手です</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>スキル解説(ここだけ押さえればOK)</h2>\n  <h3>固有スキル:タフガイ</h3>\n  <p>一定時間、ダメージや敵のスキルを受けていなければ、体力が毎秒回復します。<strong>敵のスキルに当たらないことが、そのまま回復につながります。</strong></p>\n  <h3>Q:断固たる一撃</h3>\n  <p>自分にかかったスロウを解除し、少しの間、移動速度が上がります。さらに次の通常攻撃が強くなり、追加ダメージとサイレンス(スキルを使えなくする効果)を与えます。<strong>近づく手段とスキル封じを兼ねた、ガレンの大事なスキル</strong>です。</p>\n  <h3>W:勇気の護り</h3>\n  <p>自動効果で、ミニオンなどを倒すたびに物理防御と魔法防御が少しずつ増えます(上限あり)。発動すると、受けるダメージを一定時間減らし、最初の短い間だけシールドと行動妨害耐性を得ます。敵のスキルが飛んできたときや、殴り合いの最中に使いましょう。</p>\n  <h3>E:ジャッジメント</h3>\n  <p>剣を回転させて、周りの敵に何度も物理ダメージを与えます。一番近い敵へのダメージは多めです。同じチャンピオンに何度も当てると、そのチャンピオンの物理防御が下がります。<strong>攻撃速度が上がるほど、回転の回数が増えます。</strong>この性質が、あとで紹介するビルドの理由です。</p>\n  <h3>R:デマーシアの正義</h3>\n  <p>敵チャンピオン1体に、確定ダメージを与えます。<strong>敵の減っている体力が多いほどダメージが大きい</strong>ので、体力が少なくなった敵にとどめとして使います。</p>\n  <div class=\"info-box\">初心者のコツ:Rは「最初」ではなく「最後」に使うスキルです。QとEで削ってから使いましょう。</div>\n  <h3>スキルの上げ方</h3>\n  <p>u.ggとmetabot.gg(パッチ26.24時点)では、レベル1でE、2でQ、3でWを取り、その後はEを最優先、次にQ、最後にWを上げる形が一般的です。Rは6・11・16レベルで上げます。</p>\n</section>\n\n<section class=\"sec\">\n  <h2>おすすめルーン・サモナースペル・ビルド</h2>\n  <p>下の構成は、u.ggとmetabot.gg(どちらもパッチ26.24時点、エメラルド以上、トップ)で多く使われているものです。</p>\n  <div class=\"build-grid\">\n    <div class=\"build-card\"><p class=\"bc-label\">キーストーン</p><p class=\"bc-value\">嵐乗りの勇躍(魔道)</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サブ系統</p><p class=\"bc-value\">不滅(息継ぎ・超成長)</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サモナースペル</p><p class=\"bc-value\">フラッシュ+イグナイト</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">スターター</p><p class=\"bc-value\">ドラン シールド+体力ポーション</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">1つ目</p><p class=\"bc-value\">ストライドブレイカー</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">靴</p><p class=\"bc-value\">バーサーカー ブーツ</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">2〜3つ目</p><p class=\"bc-value\">ファントム ダンサー → モータル リマインダー</p></div>\n  </div>\n  <h3>なぜこのルーンとアイテムなの?</h3>\n  <ul class=\"dots\">\n    <li><strong>嵐乗りの勇躍</strong>:敵チャンピオンの最大体力の25%にあたるダメージを与えると、移動速度が上がり、スロウも受けにくくなります。Q → Eで一気に削るガレンなら発動させやすく、逃げる敵を追いかけられます</li>\n    <li><strong>ストライドブレイカー</strong>:攻撃力・攻撃速度・体力がそろっています。発動すると周りの敵にダメージとスロウを与え、当てた敵の数だけ自分の足が速くなります。<strong>ダッシュがないガレンの「近づけない」弱点を補ってくれる</strong>アイテムです</li>\n    <li><strong>バーサーカー ブーツとファントム ダンサー</strong>:どちらも攻撃速度が上がるので、Eの回転が増えます。ファントム ダンサーはクリティカル率と移動速度も付き、Eのダメージもクリティカルするので相性が良いです</li>\n    <li><strong>モータル リマインダー</strong>:物理防御を一部無視できるうえ、物理ダメージを与えた敵の体力回復を減らせます。回復が多い敵がいるときに特に役立ちます</li>\n  </ul>\n  <p>4つ目以降は、metabot.ggではデッド マン プレート、自然の力がよく買われています。敵の物理ダメージが痛いならデッド マン プレート、魔法ダメージが痛いなら自然の力、と選ぶと分かりやすいです。</p>\n  <figure style=\"margin:1.8rem 0;\">\n    <svg viewBox=\"0 0 560 220\" width=\"100%\" role=\"img\" aria-label=\"ビルドの順番。ストライドブレイカー、バーサーカー ブーツ、ファントム ダンサー、モータル リマインダーの順に買う\" style=\"display:block;max-width:560px;margin:0 auto;background:#12161f;border:1px solid #262c39;border-radius:10px;\" font-family=\"inherit\">\n      <text x=\"280\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#d6b45c\">買う順番の目安</text>\n      <rect x=\"20\" y=\"64\" width=\"240\" height=\"50\" rx=\"8\" fill=\"#d6b45c\"/>\n      <text x=\"140\" y=\"95\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#14100a\">① ストライドブレイカー</text>\n      <rect x=\"300\" y=\"64\" width=\"240\" height=\"50\" rx=\"8\" fill=\"#5b6475\"/>\n      <text x=\"420\" y=\"95\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#eef0f5\">② バーサーカー ブーツ</text>\n      <rect x=\"20\" y=\"134\" width=\"240\" height=\"50\" rx=\"8\" fill=\"#5b6475\"/>\n      <text x=\"140\" y=\"165\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#eef0f5\">③ ファントム ダンサー</text>\n      <rect x=\"300\" y=\"134\" width=\"240\" height=\"50\" rx=\"8\" fill=\"#5b6475\"/>\n      <text x=\"420\" y=\"165\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#eef0f5\">④ モータル リマインダー</text>\n      <text x=\"280\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" fill=\"#a3abba\">②と③で攻撃速度が上がり、Eの回転が増える</text>\n    </svg>\n    <figcaption style=\"font-size:.8rem;color:#a3abba;text-align:center;margin-top:.5rem;\">図1:ビルドの順番(metabot.ggのパッチ26.24の集計をもとに作成)</figcaption>\n  </figure>\n</section>\n\n<section class=\"sec\">\n  <h2>立ち回り</h2>\n  <h3>序盤(レベル1〜5)</h3>\n  <ul class=\"dots\">\n    <li>ミニオンを倒すことを優先し、敵のスキルにはなるべく当たらない(固有スキルで回復できる)</li>\n    <li>敵が近づいてきたら、Qで殴ってからEで回りましょう</li>\n    <li>苦手な遠距離の相手には無理をせず、タワーの近くでミニオンを取ることに集中します</li>\n  </ul>\n  <h3>中盤(レベル6〜)</h3>\n  <ul class=\"dots\">\n    <li>Rが使えるようになったら、敵の体力が減ったときに「Q → E → R」で倒しにいく</li>\n    <li>イグナイトは回復を減らす効果もあるので、Rと合わせると倒しきりやすくなります</li>\n  </ul>\n  <h3>集団戦</h3>\n  <ul class=\"dots\">\n    <li>先頭に立って突っ込む役ではありません。味方が戦い始めてから、ストライドブレイカーとQで敵の後ろの射程の長い相手に近づきましょう</li>\n    <li>近づいたらE、危なくなったらW。体力が減った敵を見つけたらRでとどめを刺します</li>\n  </ul>\n</section>\n\n<div class=\"summary-section\">\n  <p class=\"summary-title\">🎯 まとめ(ここだけ覚えればOK)</p>\n  <ul class=\"summary-list\">\n    <li>ガレンはスキルにコストがなく、操作がシンプルな初心者向けのトップ</li>\n    <li>基本の流れは「Qで近づく → Eで回る → 弱った敵にR」</li>\n    <li>攻撃速度が上がるとEの回転が増えるので、攻撃速度が付くアイテムを買う</li>\n    <li>ビルドはストライドブレイカー → バーサーカー ブーツ → ファントム ダンサー → モータル リマインダー(パッチ26.24時点の統計)</li>\n    <li>遠距離の相手には無理をせず、ミニオンを取って後半に備えよう</li>\n  </ul>\n  <p class=\"summary-note\">統計の数字はパッチが変わると変わります。最新の数字は各統計サイトで確認してください。</p>\n</div>"
+}

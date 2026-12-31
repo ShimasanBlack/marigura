@@ -82,5 +82,12 @@
     "topic_key": "champ-ryze",
     "filename": "lol-champ-ryze.html",
     "title": "ライズ解説【パッチ26.24でQ・E強化・初心者向けミッドビルド】"
+  },
+  {
+    "date": "2027-01-01",
+    "type": "champion",
+    "topic_key": "champ-garen",
+    "filename": "lol-champ-garen.html",
+    "title": "ガレン解説【初心者向けトップ・ストライドブレイカー型ビルド】"
   }
 ]

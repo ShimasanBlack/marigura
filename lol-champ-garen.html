@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0c10">
+  <title>ガレン解説【初心者向けトップ・ストライドブレイカー型ビルド】 — MariGura Hub</title>
+  <meta name="description" content="操作がシンプルで初心者におすすめのトップ、ガレンを解説。スキルの使い方、Q→E→Rの基本の流れ、攻撃速度でEの回転が増える理由、統計サイトで確認したパッチ26.24時点のルーン・ビルド、立ち回りをまとめました。">
+  <link rel="canonical" href="https://marigura.com/lol-champ-garen.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0c10; --surface: #12161f; --border: #262c39;
+      --accent: #d6b45c; --text: #eef0f5; --muted: #a3abba;
+      --red: #b94444; --red-text: #ff8a8a; --max-w: 760px;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 400; min-height: 100vh; overflow-x: hidden; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(10,12,16,.95); backdrop-filter: blur(12px); z-index: 100; }
+    .logo { font-size: 1.1rem; font-weight: 700; text-decoration: none; color: var(--accent); }
+    .logo span { color: var(--text); }
+    nav { display: flex; gap: 2rem; }
+    nav a { font-size: .85rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .nav-icons { display: flex; align-items: center; gap: 1rem; }
+    .nav-icon { color: var(--muted); text-decoration: none; transition: color .2s; display: flex; align-items: center; }
+    .nav-icon:hover { color: var(--accent); }
+    .nav-icon svg { width: 18px; height: 18px; fill: currentColor; }
+    .search-btn { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: .45rem 1rem; cursor: pointer; transition: color .2s, border-color .2s; }
+    .search-btn svg { width: 16px; height: 16px; }
+    .search-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+    .article-wrap { max-width: var(--max-w); margin: 0 auto; padding: 3rem 2rem 6rem; animation: fadeUp .6s ease both; }
+    .article-meta { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .cat-badge { font-size: .72rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: .2rem .8rem; font-weight: 700; }
+    .article-date, .article-updated { font-size: .75rem; color: var(--muted); }
+    h1.article-title { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 1rem; }
+    h1.article-title .hl { color: var(--accent); }
+    .lane-mark { width: 1.25em; height: 1.25em; border-radius: .2em; vertical-align: -.28em; margin-right: .35em; }
+
+    .intro-box { background: #12161f; border: 1px solid var(--border); border-radius: 10px; padding: 1.6rem 1.8rem; margin: 2rem 0; }
+    .intro-lead { font-size: .95rem; line-height: 1.9; color: var(--text); margin-bottom: 1rem; font-weight: 700; }
+    .intro-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+    .intro-list li { font-size: .92rem; color: var(--text); padding-left: 1.4rem; position: relative; line-height: 1.7; }
+    .intro-list li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .intro-conclusion { font-size: .92rem; line-height: 1.9; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+    .intro-conclusion strong { color: var(--accent); }
+
+    .reason-section { margin: 2.5rem 0; }
+    .reason-header { background: var(--red); color: #fff; border-radius: 8px 8px 0 0; padding: 1rem 1.4rem; display: flex; align-items: center; gap: .8rem; }
+    .reason-header-text { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+    .reason-body { background: #12161f; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; padding: 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .reason-bad { background: #25161a; border: 1px solid #5c2f35; border-radius: 8px; padding: 1rem 1.2rem; }
+    .reason-bad-label { font-size: .72rem; font-weight: 700; color: var(--red-text); margin-bottom: .5rem; }
+    .reason-bad-list { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+    .reason-bad-list li { font-size: .88rem; color: var(--text); padding-left: 1.4rem; position: relative; line-height: 1.7; }
+    .reason-bad-list li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .reason-bad-note { font-size: .85rem; color: var(--red-text); margin-top: .6rem; font-weight: 700; }
+
+    .reason-good { background: #1f1c14; border: 1px solid #4a4028; border-radius: 8px; padding: 1rem 1.2rem; }
+    .reason-good-label { font-size: .72rem; font-weight: 700; color: var(--accent); margin-bottom: .5rem; }
+    .reason-good-title { font-size: .92rem; font-weight: 700; color: var(--text); padding-left: 1.4rem; position: relative; margin-bottom: .8rem; }
+    .reason-good-title::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .criteria-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-bottom: .8rem; }
+    .criteria-list li { font-size: .88rem; color: var(--text); padding-left: 1.6rem; position: relative; line-height: 1.7; }
+    .criteria-list li::before { content: '✔'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: .15rem; }
+    .criteria-note { font-size: .85rem; color: var(--muted); padding-left: 1.4rem; position: relative; }
+    .criteria-note::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .reason-simple { background: #1a1f2b; border-radius: 8px; padding: .8rem 1.2rem; }
+    .reason-simple-label { font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+    .reason-simple-text { font-size: .92rem; font-weight: 700; color: var(--text); padding-left: 1.4rem; position: relative; }
+    .reason-simple-text::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .summary-section { background: var(--surface); border: 2px solid var(--accent); border-radius: 10px; padding: 1.8rem 2rem; margin: 3rem 0 1rem; }
+    .summary-title { font-size: .82rem; color: var(--accent); margin-bottom: 1rem; font-weight: 700; }
+    .summary-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; }
+    .summary-list li { font-size: .92rem; color: var(--text); line-height: 1.8; padding-left: 1.6rem; position: relative; font-weight: 700; }
+    .summary-list li::before { content: '✔'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: .15rem; }
+    .summary-note { font-size: .88rem; color: var(--muted); padding-left: 1.4rem; position: relative; }
+    .summary-note::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+
+    .next-action { margin: 2.5rem 0 1rem; padding: 1.4rem 1.6rem; background: #171b26; border: 1px solid #343b4b; border-radius: 8px; }
+    .next-action-title { font-size: .78rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; }
+    .next-action-links { display: flex; flex-direction: column; gap: .6rem; }
+    .next-action-link { display: flex; align-items: center; gap: .6rem; font-size: .88rem; font-weight: 700; color: var(--text); text-decoration: none; padding: .5rem .8rem; border-radius: 6px; background: #12161f; border: 1px solid var(--border); transition: border-color .2s, color .2s; }
+    .next-action-link:hover { border-color: var(--accent); color: var(--accent); }
+    .next-action-link .icon { font-size: .9rem; }
+
+    .share-section { margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .share-label { font-size: .78rem; color: var(--muted); margin-bottom: 1rem; font-weight: 700; }
+    .share-buttons { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .share-btn { display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700; padding: .5rem 1.2rem; text-decoration: none; transition: opacity .2s; color: #fff; border: none; cursor: pointer; border-radius: 6px; }
+    .share-btn:hover { opacity: .8; }
+    .share-btn.x { background: #000; border: 1px solid #4a5264; }
+    .share-btn.copy { background: var(--accent); color: #14100a; }
+
+    .riot-notice { font-size: .72rem; line-height: 1.7; color: var(--muted); border-top: 1px solid var(--border); padding: 1.2rem 2rem; text-align: center; opacity: .8; }
+    footer { border-top: 1px solid var(--border); padding: 2rem; display: flex; justify-content: space-between; align-items: center; max-width: calc(var(--max-w) + 4rem); margin: 0 auto; width: 100%; }
+    .footer-logo { font-size: .88rem; font-weight: 700; color: var(--accent); opacity: .7; }
+    .footer-copy { font-size: .75rem; color: var(--muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 700px) {
+      header { padding: 1rem 1.2rem; }
+      nav { gap: 1rem; }
+      .article-wrap { padding: 2rem 1.2rem 5rem; }
+      .riot-notice { padding: 1rem 1.2rem; }
+      .reason-body { padding: 1.2rem 1rem; }
+      .summary-section { padding: 1.4rem 1.2rem; }
+    }
+    /* ===== 自動記事用の共通パーツ ===== */
+    .lead { font-size: .95rem; line-height: 1.9; margin: 1.5rem 0; }
+    .sec { margin: 2.8rem 0; }
+    .sec h2 { font-size: 1.2rem; font-weight: 700; padding: .7rem 1rem; border-left: 5px solid var(--accent); background: #12161f; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem; }
+    .sec h3 { font-size: 1rem; font-weight: 700; margin: 1.6rem 0 .6rem; color: var(--accent); }
+    .sec p { font-size: .93rem; line-height: 1.95; margin-bottom: 1rem; }
+    .sec ul.dots { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .sec ul.dots li { font-size: .9rem; line-height: 1.8; padding-left: 1.4rem; position: relative; }
+    .sec ul.dots li::before { content: '👉'; position: absolute; left: 0; font-size: .8rem; }
+    .tbl-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+    table.change-table { width: 100%; border-collapse: collapse; background: #12161f; font-size: .86rem; }
+    table.change-table th, table.change-table td { border: 1px solid var(--border); padding: .6rem .8rem; text-align: left; line-height: 1.6; vertical-align: top; }
+    table.change-table th { background: #1f1c14; font-weight: 700; white-space: nowrap; }
+    .tag { display: inline-block; font-size: .7rem; font-weight: 700; border-radius: 4px; padding: .1rem .55rem; color: #fff; margin-right: .3rem; white-space: nowrap; }
+    .tag.buff { background: #1f7d55; } .tag.nerf { background: var(--red); } .tag.adjust { background: #e0a030; color: #14100a; } .tag.new { background: var(--accent); color: #14100a; }
+    .info-box { background: #1f1c14; border: 1px solid #4a4028; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: .9rem; line-height: 1.8; }
+    .warn-box { background: #241d10; border: 1px solid #5c4720; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: .9rem; line-height: 1.8; }
+    .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin: 1rem 0; }
+    .build-card { background: #12161f; border: 1px solid var(--border); border-radius: 8px; padding: .9rem 1rem; }
+    .build-card .bc-label { font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+    .build-card .bc-value { font-size: .9rem; font-weight: 700; line-height: 1.6; }
+    .source-box { margin: 2.5rem 0 1rem; padding: 1rem 1.2rem; border: 1px dashed var(--border); border-radius: 8px; font-size: .8rem; color: var(--muted); line-height: 1.8; }
+    .source-box a { color: var(--accent); word-break: break-all; }
+    .updated-note { font-size: .75rem; color: var(--muted); margin-top: -.5rem; margin-bottom: 1rem; }
+    a { color: var(--accent); }
+    /* 上のメニューを折り返さない */
+    .logo, nav a, .search-btn { white-space: nowrap; }
+    @media (max-width: 480px) {
+      header { gap: 1rem; }
+      header nav a[href="index.html"] { display: none; }
+      .search-btn { padding: .45rem .7rem; }
+      footer { flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; text-align: center; }
+    }
+    @media (max-width: 360px) { .nav-icon { display: none; } }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMJYZL6Y3Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KMJYZL6Y3Z');
+  </script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">MariGura <span>Hub</span></a>
+  <nav>
+    <a href="index.html">TOP</a>
+    <a href="articles.html" class="active">記事一覧</a>
+  </nav>
+  <div class="nav-icons">
+    <button class="search-btn" type="button">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      検索
+    </button>
+    <a class="nav-icon" href="https://www.youtube.com/channel/UCNIQTigIQXtUQtB3td0AIrg" target="_blank" rel="noopener" title="YouTube">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="article-wrap">
+
+  <div class="article-meta">
+    <span class="cat-badge">チャンピオン解説</span>
+    <span class="article-date">2027.01.01</span>
+    <span class="article-updated">最終更新：2027年1月1日</span>
+  </div>
+
+  <h1 class="article-title"><img class="lane-mark" src="images/lane-top.png" alt="">ガレン解説<br><span class="hl">初心者向けトップ・ストライドブレイカー型ビルド</span></h1>
+
+<figure style="margin:1rem 0 1.4rem;">
+  <img src="images/splash-garen.jpg" alt="ガレンの公式スプラッシュアート" width="1000" height="590" style="display:block;width:100%;height:auto;border-radius:8px;">
+  <figcaption style="font-size:.75rem;color:#a3abba;text-align:center;margin-top:.4rem;">画像：Riot Games（ガレン）</figcaption>
+</figure>
+
+<div class="intro-box">
+  <p class="intro-lead">ガレンはこんな人におすすめ👇</p>
+  <ul class="intro-list">
+    <li>LoLを始めたばかりで、トップで使いやすいチャンピオンを探している人</li>
+    <li>マナの管理や難しい操作より、「近づいて斬る」分かりやすい戦い方が好きな人</li>
+    <li>打たれ強く、最後にとどめを刺せるチャンピオンを使いたい人</li>
+  </ul>
+  <p class="intro-conclusion"><strong>結論:ガレンは「Qで近づく → Eで回る → 弱った敵にR」の3つを覚えれば戦えます。ビルドは攻撃速度を上げてEの回転を増やすのが基本です。</strong></p>
+</div>
+
+<p class="lead">ガレンは、ファイターとタンクの両方の性質を持つ近接チャンピオンです。スキルにマナなどのコストがなく、操作もシンプルなので、初心者の練習にぴったりです。u.ggの集計(パッチ26.24、エメラルド以上、トップ)では、勝率50.58%、ピック率7.5%、ティアS+と、上手な人の試合でもよく使われています。なお、パッチ26.24ではガレン自身に変更はありません。</p>
+
+<section class="sec">
+  <h2>強みと弱み</h2>
+  <h3>強み</h3>
+  <ul class="dots">
+    <li>スキルにコストがないので、マナ切れを気にせず何度でも使える</li>
+    <li>しばらくダメージを受けないと体力が回復する(固有スキル)ので、レーンに長くいられる</li>
+    <li>Wでダメージを減らせるので、正面からの殴り合いに強い</li>
+    <li>Rは確定ダメージで、相手の防御に関係なくとどめを刺せる</li>
+  </ul>
+  <h3>弱み</h3>
+  <ul class="dots">
+    <li>ジャンプ(ダッシュ)するスキルがないので、遠くから攻撃してくる敵に近づきにくい</li>
+    <li>スロウやスタンで足を止められると、何もできないまま倒されやすい</li>
+    <li>u.ggの集計では、ケイル、カミール、ヴェイン、クイン、ダリウスなどが苦手な相手です</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>スキル解説(ここだけ押さえればOK)</h2>
+  <h3>固有スキル:タフガイ</h3>
+  <p>一定時間、ダメージや敵のスキルを受けていなければ、体力が毎秒回復します。<strong>敵のスキルに当たらないことが、そのまま回復につながります。</strong></p>
+  <h3>Q:断固たる一撃</h3>
+  <p>自分にかかったスロウを解除し、少しの間、移動速度が上がります。さらに次の通常攻撃が強くなり、追加ダメージとサイレンス(スキルを使えなくする効果)を与えます。<strong>近づく手段とスキル封じを兼ねた、ガレンの大事なスキル</strong>です。</p>
+  <h3>W:勇気の護り</h3>
+  <p>自動効果で、ミニオンなどを倒すたびに物理防御と魔法防御が少しずつ増えます(上限あり)。発動すると、受けるダメージを一定時間減らし、最初の短い間だけシールドと行動妨害耐性を得ます。敵のスキルが飛んできたときや、殴り合いの最中に使いましょう。</p>
+  <h3>E:ジャッジメント</h3>
+  <p>剣を回転させて、周りの敵に何度も物理ダメージを与えます。一番近い敵へのダメージは多めです。同じチャンピオンに何度も当てると、そのチャンピオンの物理防御が下がります。<strong>攻撃速度が上がるほど、回転の回数が増えます。</strong>この性質が、あとで紹介するビルドの理由です。</p>
+  <h3>R:デマーシアの正義</h3>
+  <p>敵チャンピオン1体に、確定ダメージを与えます。<strong>敵の減っている体力が多いほどダメージが大きい</strong>ので、体力が少なくなった敵にとどめとして使います。</p>
+  <div class="info-box">初心者のコツ:Rは「最初」ではなく「最後」に使うスキルです。QとEで削ってから使いましょう。</div>
+  <h3>スキルの上げ方</h3>
+  <p>u.ggとmetabot.gg(パッチ26.24時点)では、レベル1でE、2でQ、3でWを取り、その後はEを最優先、次にQ、最後にWを上げる形が一般的です。Rは6・11・16レベルで上げます。</p>
+</section>
+
+<section class="sec">
+  <h2>おすすめルーン・サモナースペル・ビルド</h2>
+  <p>下の構成は、u.ggとmetabot.gg(どちらもパッチ26.24時点、エメラルド以上、トップ)で多く使われているものです。</p>
+  <div class="build-grid">
+    <div class="build-card"><p class="bc-label">キーストーン</p><p class="bc-value">嵐乗りの勇躍(魔道)</p></div>
+    <div class="build-card"><p class="bc-label">サブ系統</p><p class="bc-value">不滅(息継ぎ・超成長)</p></div>
+    <div class="build-card"><p class="bc-label">サモナースペル</p><p class="bc-value">フラッシュ+イグナイト</p></div>
+    <div class="build-card"><p class="bc-label">スターター</p><p class="bc-value">ドラン シールド+体力ポーション</p></div>
+    <div class="build-card"><p class="bc-label">1つ目</p><p class="bc-value">ストライドブレイカー</p></div>
+    <div class="build-card"><p class="bc-label">靴</p><p class="bc-value">バーサーカー ブーツ</p></div>
+    <div class="build-card"><p class="bc-label">2〜3つ目</p><p class="bc-value">ファントム ダンサー → モータル リマインダー</p></div>
+  </div>
+  <h3>なぜこのルーンとアイテムなの?</h3>
+  <ul class="dots">
+    <li><strong>嵐乗りの勇躍</strong>:敵チャンピオンの最大体力の25%にあたるダメージを与えると、移動速度が上がり、スロウも受けにくくなります。Q → Eで一気に削るガレンなら発動させやすく、逃げる敵を追いかけられます</li>
+    <li><strong>ストライドブレイカー</strong>:攻撃力・攻撃速度・体力がそろっています。発動すると周りの敵にダメージとスロウを与え、当てた敵の数だけ自分の足が速くなります。<strong>ダッシュがないガレンの「近づけない」弱点を補ってくれる</strong>アイテムです</li>
+    <li><strong>バーサーカー ブーツとファントム ダンサー</strong>:どちらも攻撃速度が上がるので、Eの回転が増えます。ファントム ダンサーはクリティカル率と移動速度も付き、Eのダメージもクリティカルするので相性が良いです</li>
+    <li><strong>モータル リマインダー</strong>:物理防御を一部無視できるうえ、物理ダメージを与えた敵の体力回復を減らせます。回復が多い敵がいるときに特に役立ちます</li>
+  </ul>
+  <p>4つ目以降は、metabot.ggではデッド マン プレート、自然の力がよく買われています。敵の物理ダメージが痛いならデッド マン プレート、魔法ダメージが痛いなら自然の力、と選ぶと分かりやすいです。</p>
+  <figure style="margin:1.8rem 0;">
+    <svg viewBox="0 0 560 220" width="100%" role="img" aria-label="ビルドの順番。ストライドブレイカー、バーサーカー ブーツ、ファントム ダンサー、モータル リマインダーの順に買う" style="display:block;max-width:560px;margin:0 auto;background:#12161f;border:1px solid #262c39;border-radius:10px;" font-family="inherit">
+      <text x="280" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#d6b45c">買う順番の目安</text>
+      <rect x="20" y="64" width="240" height="50" rx="8" fill="#d6b45c"/>
+      <text x="140" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="#14100a">① ストライドブレイカー</text>
+      <rect x="300" y="64" width="240" height="50" rx="8" fill="#5b6475"/>
+      <text x="420" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="#eef0f5">② バーサーカー ブーツ</text>
+      <rect x="20" y="134" width="240" height="50" rx="8" fill="#5b6475"/>
+      <text x="140" y="165" text-anchor="middle" font-size="16" font-weight="bold" fill="#eef0f5">③ ファントム ダンサー</text>
+      <rect x="300" y="134" width="240" height="50" rx="8" fill="#5b6475"/>
+      <text x="420" y="165" text-anchor="middle" font-size="16" font-weight="bold" fill="#eef0f5">④ モータル リマインダー</text>
+      <text x="280" y="208" text-anchor="middle" font-size="14" fill="#a3abba">②と③で攻撃速度が上がり、Eの回転が増える</text>
+    </svg>
+    <figcaption style="font-size:.8rem;color:#a3abba;text-align:center;margin-top:.5rem;">図1:ビルドの順番(metabot.ggのパッチ26.24の集計をもとに作成)</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <h2>立ち回り</h2>
+  <h3>序盤(レベル1〜5)</h3>
+  <ul class="dots">
+    <li>ミニオンを倒すことを優先し、敵のスキルにはなるべく当たらない(固有スキルで回復できる)</li>
+    <li>敵が近づいてきたら、Qで殴ってからEで回りましょう</li>
+    <li>苦手な遠距離の相手には無理をせず、タワーの近くでミニオンを取ることに集中します</li>
+  </ul>
+  <h3>中盤(レベル6〜)</h3>
+  <ul class="dots">
+    <li>Rが使えるようになったら、敵の体力が減ったときに「Q → E → R」で倒しにいく</li>
+    <li>イグナイトは回復を減らす効果もあるので、Rと合わせると倒しきりやすくなります</li>
+  </ul>
+  <h3>集団戦</h3>
+  <ul class="dots">
+    <li>先頭に立って突っ込む役ではありません。味方が戦い始めてから、ストライドブレイカーとQで敵の後ろの射程の長い相手に近づきましょう</li>
+    <li>近づいたらE、危なくなったらW。体力が減った敵を見つけたらRでとどめを刺します</li>
+  </ul>
+</section>
+
+<div class="summary-section">
+  <p class="summary-title">🎯 まとめ(ここだけ覚えればOK)</p>
+  <ul class="summary-list">
+    <li>ガレンはスキルにコストがなく、操作がシンプルな初心者向けのトップ</li>
+    <li>基本の流れは「Qで近づく → Eで回る → 弱った敵にR」</li>
+    <li>攻撃速度が上がるとEの回転が増えるので、攻撃速度が付くアイテムを買う</li>
+    <li>ビルドはストライドブレイカー → バーサーカー ブーツ → ファントム ダンサー → モータル リマインダー(パッチ26.24時点の統計)</li>
+    <li>遠距離の相手には無理をせず、ミニオンを取って後半に備えよう</li>
+  </ul>
+  <p class="summary-note">統計の数字はパッチが変わると変わります。最新の数字は各統計サイトで確認してください。</p>
+</div>
+
+  <div class="source-box">
+    <strong>参考・出典</strong><br>
+    ・<a href="https://u.gg/lol/champions/garen/build/top" target="_blank" rel="noopener">ガレン トップ 統計・ビルド(u.gg、パッチ26.24時点・エメラルド以上)</a><br>
+    ・<a href="https://metabot.gg/en/league/champion/Garen/build" target="_blank" rel="noopener">ガレン ビルド(metabot.gg、パッチ26.24・エメラルド以上・トップ)</a><br>
+    ・<a href="https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes/" target="_blank" rel="noopener">リーグ・オブ・レジェンド パッチノート 26.24(公式。ガレンに変更がないことの確認)</a><br>
+    ・<a href="https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/champion/Garen.json" target="_blank" rel="noopener">ガレンのスキル名・説明の日本語データ(Riot Games Data Dragon 16.24.1)</a><br>
+    ・<a href="https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/item.json" target="_blank" rel="noopener">アイテムの日本語データ(Riot Games Data Dragon 16.24.1)</a><br>
+    ・<a href="https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/runesReforged.json" target="_blank" rel="noopener">ルーンの日本語データ(Riot Games Data Dragon 16.24.1)</a><br>
+    ・<a href="https://leagueoflegends.fandom.com/wiki/Garen/LoL" target="_blank" rel="noopener">Garen - League of Legends Wiki(Eの回転数・クリティカルの仕組みの照合用)</a><br>
+  </div>
+
+</main>
+
+<div class="riot-notice">
+  MariGura Hub was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.<br>MariGura Hubは、Riot Gamesの「Legal Jibber Jabber」ポリシーに基づき、Riot Gamesが所有する素材を使って作られています。Riot Gamesは本サイトを支持・後援していません。League of Legends © Riot Games, Inc.
+</div>
+
+<footer>
+  <span class="footer-logo">MariGura Hub</span>
+  <span class="footer-copy">© 2026 MariGura Hub — ゲーム攻略・レビュー</span>
+  <a href="privacy.html" style="color:var(--muted);font-size:.75rem;text-decoration:none;margin-left:1rem;">プライバシーポリシー・免責事項</a>
+</footer>
+
+<script src="search.js" defer></script>
+</body>
+</html>
