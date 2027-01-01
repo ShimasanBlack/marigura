@@ -89,5 +89,12 @@
     "topic_key": "champ-garen",
     "filename": "lol-champ-garen.html",
     "title": "ガレン解説【初心者向けトップ・ストライドブレイカー型ビルド】"
+  },
+  {
+    "date": "2027-01-02",
+    "type": "champion",
+    "topic_key": "champ-miss-fortune",
+    "filename": "lol-champ-miss-fortune.html",
+    "title": "ミス・フォーチュン解説【初心者向けADC・Qの跳弾とRのコツ】"
   }
 ]

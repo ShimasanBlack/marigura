@@ -1,0 +1,54 @@
+{
+  "type": "champion",
+  "topic_key": "champ-miss-fortune",
+  "filename": "lol-champ-miss-fortune.html",
+  "title": "ミス・フォーチュン解説【初心者向けADC・Qの跳弾とRのコツ】",
+  "title_html": "ミス・フォーチュン解説<br><span class=\"hl\">初心者向けADC・Qの跳弾とRのコツ</span>",
+  "category": "チャンピオン解説",
+  "description": "操作がやさしく初心者におすすめのADC、ミス・フォーチュンを解説。Qをミニオンから敵に跳ね返すコツ、Rを最後まで撃ちきる立ち位置、パッチ26.24時点のルーン・ビルドをまとめました。",
+  "excerpt": "難易度が低く、初心者でも活躍しやすいADCのミス・フォーチュン。Qの跳ね返りとRの撃ち方、ビルドの理由をまとめました。",
+  "tags": [
+    "ミス・フォーチュン",
+    "ADC",
+    "初心者"
+  ],
+  "splash": {
+    "id": "MissFortune",
+    "name": "ミス・フォーチュン"
+  },
+  "sources": [
+    {
+      "title": "ミス・フォーチュン ADC 統計・ビルド(u.gg、パッチ26.24時点・エメラルド以上)",
+      "url": "https://u.gg/lol/champions/miss-fortune/build/adc"
+    },
+    {
+      "title": "ミス・フォーチュン ビルド(metabot.gg、パッチ26.24・エメラルド以上・ボット)",
+      "url": "https://metabot.gg/en/league/champion/MissFortune/build"
+    },
+    {
+      "title": "ミス・フォーチュン ビルド(LoLalytics、パッチ16.24=26.24・エメラルド以上。苦手な相手とビルドの照合用)",
+      "url": "https://lolalytics.com/lol/missfortune/build/"
+    },
+    {
+      "title": "リーグ・オブ・レジェンド パッチノート 26.24(公式。ミス・フォーチュンに変更がないことの確認)",
+      "url": "https://www.leagueoflegends.com/ja-jp/news/game-updates/league-of-legends-patch-26-24-notes/"
+    },
+    {
+      "title": "ミス・フォーチュンのスキル名・説明の日本語データ(Riot Games Data Dragon 16.24.1)",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/champion/MissFortune.json"
+    },
+    {
+      "title": "アイテムの日本語データ(Riot Games Data Dragon 16.24.1)",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/item.json"
+    },
+    {
+      "title": "ルーンの日本語データ(Riot Games Data Dragon 16.24.1)",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ja_JP/runesReforged.json"
+    },
+    {
+      "title": "Miss Fortune - League of Legends Wiki(Rが止まる条件の照合用)",
+      "url": "https://leagueoflegends.fandom.com/wiki/Miss_Fortune/LoL"
+    }
+  ],
+  "body_html": "<div class=\"intro-box\">\n  <p class=\"intro-lead\">ミス・フォーチュンはこんな人におすすめ👇</p>\n  <ul class=\"intro-list\">\n    <li>ボットレーンのADCを始めたばかりで、操作がやさしいチャンピオンを探している人</li>\n    <li>細かい動きより、1つの大技で集団戦に貢献したい人</li>\n    <li>ミニオンを使って、レーンで相手を削る楽しさを知りたい人</li>\n  </ul>\n  <p class=\"intro-conclusion\"><strong>結論:覚えることは2つです。レーンでは「Qをミニオンに当てて後ろの敵に跳ね返す」、集団戦では「安全な場所からRを撃ちきる」。まずはこの2つから始めましょう。</strong></p>\n</div>\n\n<p class=\"lead\">ミス・フォーチュンは、銃で遠くから戦うADCです。公式データの難易度は「1」で、かなり低い設定です。u.ggの集計(パッチ26.24、エメラルド以上、ADC)では、勝率50.33%、ピック率6.4%、ティアA。パッチ26.24で本人への変更はありません。</p>\n\n<section class=\"sec\">\n  <h2>強みと弱み</h2>\n  <h3>強み</h3>\n  <ul class=\"dots\">\n    <li>Rが広い範囲に当たるので、集団戦で何人もまとめて削れる</li>\n    <li>Qの跳ね返りで、ミニオンの後ろに隠れた敵にもダメージを出せる</li>\n    <li>ダメージを受けずにいると足が速くなる(W)ので、レーンに早く戻れる</li>\n  </ul>\n  <h3>弱み</h3>\n  <ul class=\"dots\">\n    <li>ダッシュするスキルがないので、飛び込まれると逃げにくい</li>\n    <li>Rを撃っている間は動けない。スタンなどを受けると途中で止まる</li>\n    <li>u.ggとLoLalyticsの集計では、メル、ビクター、ジグスが苦手な相手です</li>\n  </ul>\n</section>\n\n<section class=\"sec\">\n  <h2>スキル解説(ここだけ押さえればOK)</h2>\n  <h3>固有スキル:ラブタップ</h3>\n  <p>新しい相手を通常攻撃するたびに、追加の物理ダメージが出ます。同じ敵を殴り続けるより、<strong>「敵 → ミニオン → 敵」と相手を変えながら撃つほうが、発動の回数が増えます。</strong></p>\n  <h3>Q:ダブルアップ</h3>\n  <p>敵1体を撃ち、弾がその後ろの敵に跳ね返ります。<strong>1体目を倒すと、跳ね返った弾が必ずクリティカルになります。</strong>つまり、体力の少ないミニオンをQで倒し、後ろの敵チャンピオンに当てるのが一番痛い使い方です。</p>\n  <figure style=\"margin:1.8rem 0;\">\n    <svg viewBox=\"0 0 560 230\" width=\"100%\" role=\"img\" aria-label=\"Qの使い方。体力の少ないミニオンをQで倒すと、後ろの敵チャンピオンに必ずクリティカルで跳ね返る\" style=\"display:block;max-width:560px;margin:0 auto;background:#12161f;border:1px solid #262c39;border-radius:10px;\" font-family=\"inherit\">\n      <text x=\"280\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#d6b45c\">Qの跳ね返りのねらい方</text>\n      <circle cx=\"80\" cy=\"112\" r=\"34\" fill=\"#d6b45c\"/>\n      <text x=\"80\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#14100a\">自分</text>\n      <line x1=\"120\" y1=\"112\" x2=\"232\" y2=\"112\" stroke=\"#eef0f5\" stroke-width=\"3\"/>\n      <polygon points=\"232,104 248,112 232,120\" fill=\"#eef0f5\"/>\n      <text x=\"182\" y=\"98\" text-anchor=\"middle\" font-size=\"15\" fill=\"#eef0f5\">Q</text>\n      <circle cx=\"280\" cy=\"112\" r=\"28\" fill=\"#5b6475\"/>\n      <text x=\"280\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#eef0f5\">ミニオン</text>\n      <line x1=\"314\" y1=\"112\" x2=\"420\" y2=\"112\" stroke=\"#ff8a8a\" stroke-width=\"4\" stroke-dasharray=\"8 5\"/>\n      <polygon points=\"420,102 438,112 420,122\" fill=\"#ff8a8a\"/>\n      <text x=\"374\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" fill=\"#ff8a8a\">跳ね返り</text>\n      <circle cx=\"480\" cy=\"112\" r=\"36\" fill=\"#e05555\"/>\n      <text x=\"480\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#eef0f5\">敵</text>\n      <text x=\"280\" y=\"164\" text-anchor=\"middle\" font-size=\"14\" fill=\"#a3abba\">体力の少ないミニオン</text>\n      <text x=\"280\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#eef0f5\">ミニオンを倒すと、敵への弾が必ずクリティカル</text>\n    </svg>\n    <figcaption style=\"font-size:.8rem;color:#a3abba;text-align:center;margin-top:.5rem;\">図1:Q「ダブルアップ」の使い方(公式のスキル説明をもとに作成)</figcaption>\n  </figure>\n  <h3>W:ストラット</h3>\n  <p>しばらくダメージを受けずにいると、自動で移動速度が上がります。発動すると、移動速度の上昇がすぐ最大になり、攻撃速度も上がります。ラブタップが出るたびにクールダウンが短くなります。</p>\n  <h3>E:レイニングバレット</h3>\n  <p>狙った範囲に弾の雨を降らせ、中の敵にダメージとスロウを与えます。視界も確保できるので、<strong>逃げる敵の足止め、近づく敵のけん制、茂みの確認</strong>に使えます。</p>\n  <h3>R:バレットタイム</h3>\n  <p>前方の扇形の範囲に、銃弾を何度も撃ち続けます。1回ごとにクリティカルの判定があります。自分で動いたり、ほかのスキルを使ったりすると止まるので、<strong>撃ち始めたら最後まで触らない</strong>のが基本です。</p>\n  <div class=\"warn-box\">気をつけたいのは、R中にうっかり移動のクリックをして止めてしまうことです。撃っている間は、マウスから指を離すくらいの気持ちでいましょう。</div>\n  <h3>スキルの上げ方</h3>\n  <p>レベル1でQ、2でW、3でEを取り、その後はQ → W → Eの順に優先します。Rは6・11・16で上げます(u.gg・metabot.gg、パッチ26.24時点)。</p>\n</section>\n\n<section class=\"sec\">\n  <h2>おすすめルーン・サモナースペル・ビルド</h2>\n  <p>metabot.gg(パッチ26.24時点、エメラルド以上、ボット)で多く使われている構成です。</p>\n  <div class=\"build-grid\">\n    <div class=\"build-card\"><p class=\"bc-label\">キーストーン</p><p class=\"bc-value\">プレスアタック(栄華)</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">栄華のルーン</p><p class=\"bc-value\">冷静沈着・レジェンド: 血脈・最期の慈悲</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サブ系統</p><p class=\"bc-value\">天啓(キャッシュバック・ビスケットデリバリー)</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">サモナースペル</p><p class=\"bc-value\">フラッシュ+バリア</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">スターター</p><p class=\"bc-value\">ドラン ブレード+体力ポーション</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">靴</p><p class=\"bc-value\">スイフトネス ブーツ</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">1〜2つ目</p><p class=\"bc-value\">ブラッドサースター → コレクター</p></div>\n    <div class=\"build-card\"><p class=\"bc-label\">3〜4つ目</p><p class=\"bc-value\">インフィニティ エッジ → ドミニク リガード</p></div>\n  </div>\n  <h3>なぜこのルーンとアイテムなの?</h3>\n  <ul class=\"dots\">\n    <li><strong>プレスアタック</strong>:敵チャンピオンに通常攻撃を3回続けて当てると追加ダメージが出て、その戦闘中は与えるダメージが8%増えます</li>\n    <li><strong>冷静沈着</strong>:敵チャンピオンにダメージを与えるとマナが回復します。Qをたくさん使うので助かります</li>\n    <li><strong>ブラッドサースター</strong>:攻撃力80とライフ スティール15%が付きます。余った回復はシールドになるので、倒されやすい初心者にも安心です</li>\n    <li><strong>コレクター</strong>:体力が5%未満になったチャンピオンにとどめを刺します。Rで全員を削る戦い方と相性が良いです</li>\n    <li><strong>インフィニティ エッジ</strong>:クリティカルのダメージが30%増え、QとRの両方が強くなります</li>\n    <li><strong>ドミニク リガード</strong>:物理防御を35%無視でき、硬いタンクにもダメージが通ります</li>\n  </ul>\n  <p>最初の3つをこの順番で買う形は、metabot.ggの集計で一番多い組み合わせです(使用率29.6%、勝率55.9%)。ただし、3つ買えた試合だけの勝率なので、普段の勝率より高めに出ます。</p>\n  <div class=\"info-box\">敵の回復が多いときは、ドミニク リガードの代わりにモータル リマインダーを買いましょう。体力の回復を減らせます。</div>\n</section>\n\n<section class=\"sec\">\n  <h2>立ち回り</h2>\n  <h3>序盤(レベル1〜5)</h3>\n  <ul class=\"dots\">\n    <li>まずはミニオンを確実に倒す。敵がミニオンの真後ろに立ったら、Qを狙うチャンスです</li>\n    <li>Qはマナを40使います。届かないときは無理に撃たず、通常攻撃で我慢しましょう</li>\n  </ul>\n  <h3>中盤(レベル6〜)</h3>\n  <ul class=\"dots\">\n    <li>味方のサポートが敵をスタンなどで止めたら、すぐRを重ねる。敵が逃げられないので、多くの弾が当たります</li>\n    <li>味方がいないときは、先にEでスロウをかけてからRを撃つと当たりやすくなります</li>\n  </ul>\n  <h3>集団戦</h3>\n  <ul class=\"dots\">\n    <li>最初に前へ出ない。味方の後ろで、敵が集まるのを待ちます</li>\n    <li>敵のスタンや引き寄せが使われたあとに、横か後ろからRを撃つ</li>\n    <li>Rが終わったら、一番近い敵から通常攻撃。遠くの敵を無理に追わないことが大切です</li>\n  </ul>\n</section>\n\n<div class=\"summary-section\">\n  <p class=\"summary-title\">🎯 まとめ(ここだけ覚えればOK)</p>\n  <ul class=\"summary-list\">\n    <li>レーンでは、体力の少ないミニオンをQで倒して、後ろの敵に跳ね返す</li>\n    <li>Rは「敵の足が止まったとき」に「安全な場所」から。撃ち始めたら触らない</li>\n    <li>ビルドはブラッドサースター → コレクター → インフィニティ エッジ(パッチ26.24時点の統計)</li>\n    <li>逃げるスキルがないので、いつも味方の後ろに立とう</li>\n  </ul>\n  <p class=\"summary-note\">統計の数字はパッチが変わると変わります。最新の数字は各統計サイトで確認してください。</p>\n</div>"
+}
